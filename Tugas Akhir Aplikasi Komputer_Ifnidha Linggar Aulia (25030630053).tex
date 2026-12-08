@@ -1,0 +1,797 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+
+\geometry{left=4cm,right=3cm,top=3cm,bottom=3cm}
+\onehalfspacing
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Tugas Akhir Aplikasi Komputer}
+\fancyhead[R]{\small EMT}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\titleformat{\chapter}[display]
+{\normalfont\bfseries\centering}
+{\large BAB \thechapter}
+{0.5ex}
+{\Large}
+\titlespacing*{\chapter}{0pt}{-15pt}{24pt}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{4pt}
+\renewcommand{\figurename}{Gambar}
+\renewcommand{\tablename}{Tabel}
+
+\definecolor{kodebg}{RGB}{245,246,248}
+\definecolor{kodebiru}{RGB}{25,65,125}
+\definecolor{kodehijau}{RGB}{30,115,70}
+\lstdefinestyle{emt}{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{kodebg},
+  frame=single,
+  rulecolor=\color{gray!50},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  keywordstyle=\color{kodebiru}\bfseries,
+  commentstyle=\color{kodehijau},
+  xleftmargin=1em,
+  framexleftmargin=0.7em
+}
+\lstset{style=emt}
+
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+
+\begin{document}
+
+\begin{titlepage}
+\begin{center}
+\vspace*{0.5cm}
+{\large\bfseries PEMANFAATAN EULER MATH TOOLBOX (EMT)\par}
+{\large\bfseries DALAM PEMBELAJARAN DAN PENYELESAIAN MASALAH MATEMATIKA\par}
+\vspace{0.9cm}
+
+\begin{center}
+    \includegraphics[width=4cm]{Logo_uny.png}
+\end{center}
+
+\vspace{0.8cm}
+{\large Disusun untuk Memenuhi Tugas Akhir\par}
+{\large Mata Kuliah Aplikasi Komputer\par}
+\vfill
+{\large\bfseries Disusun oleh:\par}
+\vspace{0.2cm}
+{\large Ifnidha Linggar Aulia\par}
+{\large NIM 25030630053\par}
+\vfill
+{\large PROGRAM STUDI MATEMATIKA\par}
+{\large FAKULTAS MATEMATIKA DAN ILMU PENGETAHUAN ALAM\par}
+{\large UNIVERSITAS NEGERI YOGYAKARTA\par}
+{\large 2026\par}
+\end{center}
+\end{titlepage}
+
+\chapter{Pendahuluan}
+\section{Latar Belakang}
+Perkembangan teknologi informasi memberikan berbagai kemudahan dalam kegiatan akademik, termasuk dalam mempelajari dan menyelesaikan permasalahan matematika. Sejumlah proses perhitungan yang panjang dapat dibantu dengan perangkat lunak matematika. Selain membantu memperoleh hasil perhitungan, perangkat lunak tersebut dapat menampilkan grafik dan visualisasi sehingga konsep matematika lebih mudah diamati.
+
+Salah satu perangkat lunak yang dapat dimanfaatkan adalah Euler Math Toolbox (EMT). EMT menyediakan fasilitas komputasi numerik, komputasi simbolik, visualisasi grafik dua dimensi dan tiga dimensi, serta pengolahan data statistika. Oleh karena itu, pemahaman terhadap EMT menjadi salah satu keterampilan yang berguna dalam kegiatan pembelajaran matematika.
+
+\chapter{Pembahasan}
+\section{Pengenalan Software Matematika}
+
+\subsection{Pengertian Software Matematika}
+Perkembangan teknologi komputer telah membantu penyelesaian masalah matematika. Perhitungan yang rumit dan membutuhkan waktu lama dapat dilakukan dengan lebih cepat menggunakan perangkat lunak matematika. Software matematika adalah program komputer yang dirancang untuk memodelkan, menganalisis, memvisualisasikan, dan menyelesaikan perhitungan matematis. Software ini juga dapat digunakan sebagai sarana eksperimen, visualisasi konsep, penelitian, dan penerapan matematika.
+
+\subsection{Fungsi Software Matematika}
+Secara umum, software matematika dapat digunakan untuk beberapa keperluan berikut.
+\begin{enumerate}[label=\arabic*.]
+  \item \textit{Computer Algebra System} (CAS), yaitu komputasi yang mempertahankan bentuk simbolik, misalnya faktorisasi dan penyederhanaan aljabar.
+  \item Komputasi numerik, yaitu perhitungan yang menghasilkan nilai angka atau pendekatan desimal.
+  \item Visualisasi matematika, yaitu menampilkan fungsi, kurva, permukaan, dan data dalam bentuk grafik.
+  \item Analisis data, yaitu mengolah data dan melakukan perhitungan statistika.
+\end{enumerate}
+
+\subsection{Euler Math Toolbox (EMT)}
+Euler Math Toolbox (EMT) merupakan perangkat lunak matematika bebas dan terbuka yang menggabungkan komputasi numerik dengan sistem aljabar simbolik Maxima. EMT dapat digunakan untuk perhitungan numerik, manipulasi simbolik, kalkulus, matriks, grafik dua dimensi dan tiga dimensi, serta statistika. EMT juga menyediakan lingkungan notebook yang menggabungkan teks, perintah, hasil perhitungan, dan visualisasi.
+
+\subsection{Fitur Utama EMT}
+\begin{enumerate}[label=\arabic*.]
+  \item Komputasi numerik dan operasi matriks.
+  \item Komputasi simbolik melalui integrasi dengan Maxima.
+  \item Visualisasi grafik dua dimensi dan tiga dimensi.
+  \item Operasi vektor dan matriks.
+  \item Pengolahan serta visualisasi data statistika.
+  \item Notebook yang dapat menggabungkan teks, rumus, kode, dan hasil.
+\end{enumerate}
+
+\section{Euler Math Toolbox dan Operasi Matematika Dasar}
+
+\subsection{Operasi Dasar}
+EMT dapat digunakan untuk melakukan operasi penjumlahan, pengurangan, perkalian, pembagian, dan perpangkatan, 
+seperti menghitung $\frac{2(5+3)}{4}$ dan $3^4 - 12$.
+\begin{lstlisting}
+2*(5+3)/4
+3^4-12
+\end{lstlisting}
+
+\subsection{Fungsi Matematika Bawaan}
+EMT menyediakan fungsi trigonometri, eksponensial, logaritma, dan akar kuadrat, seperti $\sin\left(\frac{\pi}{2}\right)+\cos(\pi)$, $\ln(e^1)$, dan $\sqrt{144}$. Argumen fungsi trigonometri menggunakan satuan radian.
+\begin{lstlisting}
+sin(pi/2)+cos(pi)
+log(exp(1))
+sqrt(144)
+\end{lstlisting}
+
+\subsection{Mendefinisikan Fungsi}
+Fungsi $f(x) = x^2 + 3x - 5$ dapat didefinisikan menggunakan perintah \texttt{function}.
+\begin{lstlisting}
+function f(x) := x^2+3*x-5
+f(2)
+\end{lstlisting}
+Untuk contoh tersebut, nilai $f(2)=5$.
+
+\subsection{Bilangan Kompleks}
+Bilangan kompleks dapat ditulis dalam bentuk $z = a+bi$, dengan $a = \operatorname{Re}(z)$ sebagai bagian real, $b = \operatorname{Im}(z)$ sebagai bagian imajiner, modulus $|z| = \sqrt{a^2+b^2}$, serta argumen $\arg(z)$. Contoh operasi untuk $z_1 = 3+4i$ dan $z_2 = 1-2i$:
+\begin{lstlisting}
+z1=3+4i; z2=1-2i;
+z1+z2
+z1*z2
+re(z1)
+im(z1)
+abs(z1)
+arg(z1)
+\end{lstlisting}
+
+\section{Penerapan EMT untuk Penyelesaian Simbolik}
+
+\subsection{Komputasi Simbolik}
+Komputasi numerik menghasilkan nilai angka, sedangkan komputasi simbolik mempertahankan variabel, pecahan, dan bentuk eksak. Pada EMT, perintah aljabar simbolik Maxima diawali dengan tanda \texttt{\&}. Operator \texttt{:=} dapat digunakan untuk mendefinisikan fungsi seperti $f(x) = x^3 - 3x^2 + 4x - 12$.
+\begin{lstlisting}
+function f(x) := x^3-3*x^2+4*x-12
+&f(x)
+\end{lstlisting}
+
+
+\subsection{Manipulasi dan Penyederhanaan Aljabar}
+Manipulasi aljabar dalam EMT meliputi penguraian, pemfaktoran, penyederhanaan pecahan rasional, dan pecahan parsial.
+
+\subsubsection{Penguraian (Expansion)}
+\begin{lstlisting}
+&expand((x+2)^4)
+&expand((a+b)*(c-d)^2)
+\end{lstlisting}
+
+\subsubsection{Pemfaktoran (\textit{Factorization})}
+Memfaktorkan polinomial $x^4 - 16$ dan $x^3y - xy^3$:
+\begin{lstlisting}
+&factor(x^4-16)
+&factor(x^3*y-x*y^3)
+\end{lstlisting}
+
+\subsubsection{Penyederhanaan Pecahan Rasional}
+Menyederhanakan bentuk pecahan rasional $\frac{1}{x+1} + \frac{2}{x+2}$ dan $\frac{x^2-9}{x^2+6x+9}$:
+\begin{lstlisting}
+&ratsimp(1/(x+1)+2/(x+2))
+&ratsimp((x^2-9)/(x^2+6*x+9))
+\end{lstlisting}
+
+\subsubsection{Pecahan Parsial}
+Menguraikan pecahan rasional $\frac{3x+5}{x^2+3x+2}$ menjadi jumlah pecahan parsial terhadap $x$:
+\begin{lstlisting}
+&partfrac((3*x+5)/(x^2+3*x+2),x)
+\end{lstlisting}
+
+\subsection{Substitusi Variabel}
+Substitusi digunakan untuk mengganti variabel atau subekspresi dengan nilai atau ekspresi lain, misalnya menyubstitusikan $x = 3$ ke dalam $2x^3 - 5x + 7$, serta $x = y + 1$ ke dalam $x^2 + 4x + 4$.
+\begin{lstlisting}
+&ratsubst(3,x,2*x^3-5*x+7)
+&ratsubst(y+1,x,x^2+4*x+4)
+\end{lstlisting}
+
+\subsection{Penyelesaian Persamaan}
+EMT dapat menyelesaikan persamaan linear $5x - 15 = 0$, persamaan kuadrat $2x^2 - 8x + 3 = 0$, dan persamaan polinomial $x^3 - 6x^2 + 11x - 6 = 0$.
+\begin{lstlisting}
+&solve(5*x-15=0,x)
+&solve(2*x^2-8*x+3=0,x)
+&solve(x^3-6*x^2+11*x-6=0,x)
+\end{lstlisting}
+
+\subsection{Sistem Persamaan}
+Sistem persamaan dapat diselesaikan dengan menuliskan persamaan dan variabel dalam bentuk daftar, seperti sistem persamaan linear tiga variabel:
+\[
+\begin{cases}
+x + y + z = 6 \\
+2x - y + z = 3 \\
+3x + 2y - z = 4
+\end{cases}
+\]
+serta sistem persamaan nonlinear dua variabel:
+\[
+\begin{cases}
+x^2 + y^2 = 25 \\
+x - y = 1
+\end{cases}
+\]
+\begin{lstlisting}
+&solve([x+y+z=6,
+       2*x-y+z=3,
+       3*x+2*y-z=4],[x,y,z])
+
+&solve([x^2+y^2=25,x-y=1],[x,y])
+\end{lstlisting}
+
+\subsection{Aljabar Linear Simbolik}
+EMT juga dapat melakukan operasi matriks simbolik untuk matriks
+\[
+A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}, \qquad
+B = \begin{pmatrix} x & y \\ z & w \end{pmatrix},
+\]
+meliputi perkalian $AB$, penjumlahan $A+B$, transpose $A^T$, determinan $\det(A)$, dan invers $A^{-1}$.
+\begin{lstlisting}
+&A : [a,b;c,d]
+&B : [x,y;z,w]
+&A . B
+&A+B
+&transpose(A)
+&determinant(A)
+&invert(A)
+\end{lstlisting}
+
+\section{Menggambar Grafik 3D dengan EMT}
+Dalam EMT, grafik tiga dimensi dapat dibuat menggunakan perintah \texttt{plot3d()}. Grafik yang dapat dibuat meliputi fungsi eksplisit dua variabel, fungsi implisit, kurva parametrik, permukaan parametrik, dan plot data matriks.
+
+\subsection{Grafik Fungsi Eksplisit Dua Variabel}
+Fungsi eksplisit memiliki bentuk $z=f(x,y)$. Contohnya adalah paraboloida $z=x^2+y^2$ pada domain $-2 \le x \le 2$ dan $-2 \le y \le 2$.
+\begin{lstlisting}
+plot3d("x^2+y^2",xmin=-2,xmax=2,
+       ymin=-2,ymax=2,n=40,>hue):
+\end{lstlisting}
+
+\subsection{Fungsi yang Didefinisikan Sendiri}
+Jika fungsi $f(x,y) = \sin(x)\cos(y)$ didefinisikan sendiri, operator titik seperti \verb|.*| dan \verb|.^| digunakan agar operasi berjalan pada elemen matriks koordinat.
+\begin{lstlisting}
+function f(x,y) := sin(x).*cos(y);
+plot3d("f",r=pi,n=50,>spectral,>contour,
+       level=-1:0.2:1):
+\end{lstlisting}
+
+\subsection{Fungsi Implisit}
+Fungsi implisit dinyatakan dalam bentuk $F(x,y,z)=0$. Contoh permukaan bola adalah $x^2+y^2+z^2=1$.
+\begin{lstlisting}
+plot3d("x^2+y^2+z^2-1",r=1.5,
+       implicit=2,color=cyan):
+\end{lstlisting}
+
+\subsection{Kurva Parametrik Ruang Tiga Dimensi}
+Kurva parametrik dapat dituliskan sebagai $(x(t),y(t),z(t))$. Contoh berikut menggambarkan kurva heliks $\mathbf{r}(t) = \left(\cos t, \sin t, \frac{t}{4}\right)$ untuk $0 \le t \le 6\pi$.
+\begin{lstlisting}
+t=linspace(0,6*pi,200);
+plot3d(cos(t),sin(t),t/4,>wire,
+       color=red,linewidth=2):
+\end{lstlisting}
+
+\subsection{Permukaan Parametrik}
+Permukaan parametrik dibentuk dengan memetakan dua parameter $(u,v) \in [0, 2\pi] \times [0, 2\pi]$ ke koordinat ruang:
+\[
+\begin{aligned}
+X(u,v) &= (R + r\cos v)\cos u, \\
+Y(u,v) &= (R + r\cos v)\sin u, \\
+Z(u,v) &= r\sin v,
+\end{aligned}
+\]
+dengan $R = 3$ dan $r = 1$ yang membentuk permukaan torus.
+\begin{lstlisting}
+u=linspace(0,2*pi,50);
+v=linspace(0,2*pi,30)';
+R=3; r=1;
+X=(R+r*cos(v))*cos(u);
+Y=(R+r*cos(v))*sin(u);
+Z=r*sin(v)*ones(size(u));
+plot3d(X,Y,Z,>hue,angle=40,height=30):
+\end{lstlisting}
+
+\subsection{Kustomisasi Tampilan Grafik}
+Tampilan grafik dapat diatur melalui batas wilayah koordinat, kerapatan grid, warna, kontur, sudut pandang, tinggi, dan zoom. Parameter \texttt{>add} dapat digunakan untuk menambahkan permukaan lain, seperti bidang $z = 2 - x - y$ pada paraboloida $z = x^2 + y^2$.
+\begin{lstlisting}
+plot3d("x^2+y^2",r=2,color=red,
+       angle=35,height=25);
+plot3d("2-x-y",r=2,color=green,>add):
+\end{lstlisting}
+
+\section{Kalkulus dengan Euler Math Toolbox}
+\subsection{Pengertian Kalkulus}
+Kalkulus merupakan cabang matematika yang mempelajari perubahan suatu fungsi dan akumulasi suatu besaran. Dua konsep utamanya adalah diferensial (turunan) dan integral. Materi yang dibahas meliputi fungsi, limit, turunan, integral, aplikasi integral, serta barisan dan deret.
+
+\subsection{Fungsi dan Jenis-Jenis Fungsi}
+Fungsi merupakan aturan yang menghubungkan setiap anggota domain dengan tepat satu anggota kodomain. Dalam EMT, fungsi dapat berupa fungsi aljabar, trigonometri, eksponensial, dan logaritma.
+
+\subsubsection{Fungsi Aljabar}
+Contoh evaluasi fungsi kuadrat $f(x) = 2x^2 + 3x - 5$ pada $x = 2, 3, 4$:
+\begin{lstlisting}
+function f(x) := 2*x^2+3*x-5
+f(2),f(3),f(4)
+\end{lstlisting}
+
+\subsubsection{Fungsi Trigonometri}
+Contoh fungsi $f(x) = \sin(x) + \cos(x)$ pada $x = 0, \frac{\pi}{4}, \frac{\pi}{2}$ serta grafiknya pada $[-2\pi, 2\pi]$:
+\begin{lstlisting}
+function f(x) := sin(x)+cos(x)
+f(0),f(pi/4),f(pi/2)
+plot2d("sin(x)+cos(x)",-2*pi,2*pi):
+\end{lstlisting}
+
+\subsubsection{Fungsi Eksponensial dan Logaritma}
+Visualisasi fungsi eksponensial alami $f(x) = e^x$ dan fungsi logaritma alami $g(x) = \ln(x)$:
+\begin{lstlisting}
+function f(x) := exp(x)
+plot2d("exp(x)",-3,3):
+
+function g(x) := log(x)
+plot2d("log(x)",0.1,5):
+\end{lstlisting}
+
+\subsection{Komposisi Fungsi}
+Komposisi fungsi merupakan penggabungan dua fungsi atau lebih dengan memasukkan suatu fungsi ke dalam fungsi lainnya, yaitu $(f \circ g)(x) = f(g(x))$ dan $(g \circ f)(x) = g(f(x))$ untuk $f(x) = 2x^2 + 1$ dan $g(x) = x + 3$.
+\begin{lstlisting}
+function f(x) := 2*x^2+1
+function g(x) := x+3
+f(g(2)),g(f(2))
+\end{lstlisting}
+
+\subsection{Limit Fungsi}
+Limit merupakan nilai yang didekati oleh suatu fungsi ketika variabel bebas mendekati nilai tertentu.
+
+\subsubsection{Limit pada Suatu Titik}
+\[
+\lim_{x\to 2}\frac{x^2-4}{x-2}=4.
+\]
+Kode EMT:
+\begin{lstlisting}
+&showev('limit((x^2-4)/(x-2),x,2))
+\end{lstlisting}
+
+\subsubsection{Limit Trigonometri}
+\[
+\lim_{x\to 0}\frac{\sin x}{x}=1.
+\]
+\begin{lstlisting}
+&showev('limit(sin(x)/x,x,0))
+plot2d("sin(x)/x",-pi,pi):
+\end{lstlisting}
+
+\subsubsection{Limit Tak Hingga}
+\[
+\lim_{x\to\infty}\frac{2x+1}{x+3}=2.
+\]
+\begin{lstlisting}
+&showev('limit((2*x+1)/(x+3),x,inf))
+\end{lstlisting}
+
+\subsubsection{Limit Kiri dan Limit Kanan}
+Limit kiri dan limit kanan menunjukkan perilaku fungsi ketika variabel mendekati suatu titik dari arah kiri ($x \to 2^-$) atau kanan ($x \to 2^+$), misalnya $\lim_{x\to 2^-}(x^2+1) = 5$ dan $\lim_{x\to 2^+}(x^2+1) = 5$:
+\begin{lstlisting}
+&showev('limit(x^2+1,x,2,minus))
+&showev('limit(x^2+1,x,2,plus))
+\end{lstlisting}
+
+\subsection{Turunan Fungsi}
+Turunan digunakan untuk mengetahui tingkat perubahan fungsi terhadap variabel bebas. Turunan juga dapat digunakan untuk menentukan gradien garis singgung, kecepatan perubahan, serta nilai maksimum dan minimum.
+\[
+ f(x)=3x^3+2x^2-5x+7,
+ \qquad f'(x)=9x^2+4x-5.
+\]
+\begin{lstlisting}
+function f(x) &= 3*x^3+2*x^2-5*x+7
+&showev('diff(f(x),x))
+\end{lstlisting}
+
+Contoh penggunaan turunan untuk mencari titik stasioner fungsi $f(x) = x^2 - 4x + 3$ melalui syarat $f'(x) = 0$:
+\begin{lstlisting}
+function f(x) &= x^2-4*x+3
+function df(x) &= diff(f(x),x)
+function d2f(x) &= diff(df(x),x)
+&solve(df(x)=0,x)
+f(2)
+plot2d(["f(x)","df(x)"],-1,5,color=[blue,red]):
+\end{lstlisting}
+
+\subsection{Integral Tak Tentu dan Integral Tentu}
+Integral tak tentu tidak memiliki batas bawah dan batas atas. Integral tentu memiliki batas integrasi tertentu, seperti $\int \cos(2x+5)\,dx$, $\int e^{3x}\,dx$, dan $\int_0^2 x^2\,dx$.
+\[
+\int \cos(2x+5)\,dx=\frac{1}{2}\sin(2x+5)+C.
+\]
+\begin{lstlisting}
+function f(x) &= cos(2*x+5)
+&showev('integrate(f(x),x))
+
+function g(x) &= exp(3*x)
+&showev('integrate(g(x),x))
+
+function h(x) &= x^2
+&showev('integrate(h(x),x,0,2))
+\end{lstlisting}
+
+\subsection{Aplikasi Integral}
+Integral tentu dapat digunakan untuk menghitung luas daerah antara dua kurva, volume benda putar, dan panjang kurva.
+
+\subsubsection{Luas Daerah antara Dua Kurva}
+Jika kurva atas adalah $f(x)$ dan kurva bawah adalah $g(x)$ pada interval $[a,b]$, luas daerah dapat dihitung dengan
+\[
+A=\int_a^b |f(x)-g(x)|\,dx.
+\]
+Contoh visualisasi dua kurva $y = x^3$ dan $y = x$:
+\begin{lstlisting}
+plot2d(["x^3","x"],-1.5,1.5,-1.5,1.5):
+\end{lstlisting}
+
+\subsubsection{Volume Benda Putar}
+Dengan metode cakram dan sumbu putar sumbu-$x$, volume benda putar dinyatakan dengan
+\[
+V=\pi\int_a^b [f(x)]^2\,dx.
+\]
+Untuk $f(x)=x^2+1$ pada interval $[0,2]$:
+\[
+V=\pi\int_0^2(x^2+1)^2\,dx=\frac{206\pi}{15}.
+\]
+\begin{lstlisting}
+function m(x) &= x^2+1
+&showev('integrate(pi*(m(x))^2,x,0,2))
+plot2d("m(x)",0,2,0,6,>filled,style="/\\",grid=6):
+\end{lstlisting}
+
+\subsubsection{Panjang Kurva}
+Panjang kurva $y=f(x)$ pada interval $[a,b]$ dihitung dengan
+\[
+L=\int_a^b\sqrt{1+[f'(x)]^2}\,dx.
+\]
+Contoh fungsi $d(x)=x^2-x+1$ pada interval $[1,3]$:
+\begin{lstlisting}
+function d(x) &= x^2-x+1
+function dd(x) &= diff(d(x),x)
+function q(x) &= dd(x)^2
+&showev('integrate(sqrt(1+q(x)),x,1,3))
+plot2d("d(x)",-1,4):
+\end{lstlisting}
+
+\subsection{Barisan dan Deret}
+Barisan merupakan susunan bilangan yang memiliki pola tertentu, sedangkan deret merupakan penjumlahan suku-suku barisan $\sum_{i=1}^{n} a_i$, jumlah parsial $S_k = \sum_{i=1}^{k} a_i$, serta selisih antar-suku $\Delta a_i = a_{i+1} - a_i$.
+\begin{lstlisting}
+1:10
+1:2:20
+sum(1:10)
+sum(1:2:30)
+a=1:5;
+sum(a)
+cumsum(a)
+differences(a)
+\end{lstlisting}
+
+\section{Visualisasi dan Perhitungan Geometri Menggunakan EMT}
+
+\subsection{Sistem Koordinat dalam Geometri}
+Objek geometri dua dimensi digambarkan pada bidang koordinat Kartesius $\mathbb{R}^2$. Setiap titik dinyatakan sebagai $P=(x,y)$, dengan $x$ sebagai koordinat horizontal dan $y$ sebagai koordinat vertikal, misalnya titik $A=(1,0)$, $B=(0,1)$, dan $C=(2,2)$.
+\begin{lstlisting}
+load geometry
+A=[1,0];
+B=[0,1];
+C=[2,2];
+setPlotRange(-1,3,-1,3);
+plotPoint(A,"A");
+plotPoint(B,"B");
+plotPoint(C,"C"):
+\end{lstlisting}
+
+\subsection{Fungsi-Fungsi Geometri}
+\subsubsection{Mengatur Bidang Koordinat}
+Perintah \texttt{setPlotRange()} digunakan untuk menentukan batas bidang koordinat $[-5,5] \times [-5,5]$.
+\begin{lstlisting}
+load geometry
+setPlotRange(-5,5,-5,5):
+\end{lstlisting}
+
+\subsubsection{Menggambar Titik}
+Perintah \texttt{plotPoint()} digunakan untuk menggambar titik pada bidang koordinat, seperti $A=(1,2)$ dan $B=(3,4)$.
+\begin{lstlisting}
+load geometry
+setPlotRange(-2,5,-2,5);
+A=[1,2]; B=[3,4];
+plotPoint(A,"A");
+plotPoint(B,"B"):
+\end{lstlisting}
+
+\subsubsection{Menggambar Ruas Garis}
+Perintah \texttt{plotSegment()} digunakan untuk menghubungkan dua titik menjadi ruas garis $\overline{AB}$.
+\begin{lstlisting}
+load geometry
+A=[1,1]; B=[4,3];
+setPlotRange(-1,5,-1,5);
+plotPoint(A,"A");
+plotPoint(B,"B");
+plotSegment(A,B,"AB"):
+\end{lstlisting}
+
+\subsubsection{Menggambar Garis}
+Perintah \texttt{lineThrough()} menentukan garis $g$ melalui dua titik $(0,1)$ dan $(2,3)$, sedangkan \texttt{plotLine()} menggambarkan garis tersebut.
+\begin{lstlisting}
+load geometry
+setPlotRange(-5,5,-5,5);
+g=lineThrough([0,1],[2,3]);
+plotLine(g,"g"):
+\end{lstlisting}
+
+\subsubsection{Menggambar Lingkaran}
+Lingkaran dapat dibentuk dari titik pusat dan jari-jari. Persamaan lingkaran berpusat di $(a,b)$ dengan jari-jari $r$ adalah
+\[
+(x-a)^2+(y-b)^2=r^2.
+\]
+Contoh pusat $A=(2,2)$ dan jari-jari $r=3$:
+\begin{lstlisting}
+load geometry
+A=[2,2]; r=3;
+c=circleWithCenter(A,r);
+setPlotRange(-2,6,-2,6);
+plotPoint(A,"A");
+plotCircle(c,"Lingkaran"):
+\end{lstlisting}
+
+\subsection{Perhitungan Geometri Analitik}
+Geometri analitik menggunakan sistem koordinat dan persamaan matematika untuk menentukan sifat serta hubungan antarobjek geometri.
+
+\subsubsection{Jarak Dua Titik}
+Jarak antara $A(x_1,y_1)$ dan $B(x_2,y_2)$ adalah
+\[
+d(A,B)=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}.
+\]
+Untuk $A=(1,2)$ dan $B=(4,6)$ diperoleh $d(A,B)=5$.
+\begin{lstlisting}
+load geometry
+A=[1,2]; B=[4,6];
+distance(A,B)
+setPlotRange(0,6,0,8);
+plotPoint(A,"A");
+plotPoint(B,"B");
+plotSegment(A,B,"AB"):
+\end{lstlisting}
+
+\subsubsection{Kuadrat Jarak Dua Titik}
+EMT menyediakan perintah \texttt{distanceSquared()} atau \texttt{quadrance()} untuk menghitung kuadrat jarak $d^2(A,B) = (x_2-x_1)^2 + (y_2-y_1)^2$.
+\begin{lstlisting}
+A=[1,2]; B=[4,6];
+distanceSquared(A,B)
+quadrance(A,B)
+\end{lstlisting}
+Kedua perintah menghasilkan nilai $25$.
+
+\subsubsection{Sudut Segitiga}
+Perintah \texttt{computeAngle(A,B,C)} menghitung besar $\angle ABC$, yaitu sudut dengan titik sudut di $B$. Hasil awal dinyatakan dalam radian. Perintah \texttt{degprint()} menampilkan hasil dalam derajat.
+\begin{lstlisting}
+load geometry
+A=[1,0]; B=[0,0]; C=[0,1];
+computeAngle(A,B,C)
+degprint(computeAngle(A,B,C))
+\end{lstlisting}
+Untuk contoh tersebut, besar $\angle ABC$ adalah $90^\circ$ (atau $\frac{\pi}{2}\text{ rad}$).
+
+\subsubsection{Luas Segitiga}
+Perintah \texttt{areaTriangle()} digunakan untuk menghitung luas $\triangle ABC$ dari tiga titik koordinat $A=(1,0)$, $B=(0,1)$, dan $C=(2,2)$.
+\begin{lstlisting}
+load geometry
+A=[1,0]; B=[0,1]; C=[2,2];
+areaTriangle(A,B,C)
+setPlotRange(-0.5,2.5,-0.5,2.5);
+plotPoint(A,"A");
+plotPoint(B,"B");
+plotPoint(C,"C");
+plotSegment(A,B,"c");
+plotSegment(B,C,"a");
+plotSegment(A,C,"b");
+aspect(1):
+\end{lstlisting}
+Hasil perhitungan luas $\triangle ABC$ adalah $1{,}5$ satuan luas.
+
+\subsubsection{Garis Tegak Lurus dan Sejajar}
+Perintah \texttt{perpendicular()} digunakan untuk menentukan garis $h \perp g$ melalui suatu titik $A$. Perintah \texttt{parallel()} digunakan untuk menentukan garis $h \parallel g$ (dengan persamaan garis $g: 2x - y - 1 = 0$).
+\begin{lstlisting}
+load geometry
+A=[1,2]; B=[0,1]; C=[2,3];
+g=lineThrough(B,C);
+h=perpendicular(A,g);
+plotLine(g,"g");
+plotLine(h,"h"):
+\end{lstlisting}
+Contoh garis sejajar:
+\begin{lstlisting}
+A=[1,2];
+g=[2,-1,-1];
+h=parallel(A,g);
+plotLine(g,"g");
+plotLine(h,"h"):
+\end{lstlisting}
+
+\subsection{Lingkaran Luar dan Lingkaran Dalam Segitiga}
+Lingkaran luar segitiga melalui ketiga titik sudut $A$, $B$, dan $C$. Pusatnya $O$ disebut \textit{circumcenter} dengan jari-jari $R$. EMT menyediakan fungsi \texttt{circleThrough()} untuk membentuk lingkaran melalui tiga titik.
+\begin{lstlisting}
+load geometry
+A=[1,0]; B=[0,1]; C=[2,2];
+c=circleThrough(A,B,C);
+O=getCircleCenter(c);
+R=getCircleRadius(c);
+setPlotRange(-1,3,-1,3);
+plotPoint(A,"A");
+plotPoint(B,"B");
+plotPoint(C,"C");
+plotPoint(O,"O");
+plotCircle(c,"Lingkaran luar"):
+\end{lstlisting}
+
+Lingkaran dalam segitiga menyinggung ketiga sisi segitiga. Pusatnya $P$ disebut \textit{incenter} dengan jari-jari $r$. Pada EMT, garis bagi sudut dapat ditentukan dengan \texttt{angleBisector()} dan titik pusatnya diperoleh dari perpotongan garis bagi.
+\begin{lstlisting}
+load geometry
+A=[1,0]; B=[0,1]; C=[2,2];
+l=angleBisector(A,C,B);
+g=angleBisector(C,A,B);
+P=lineIntersection(l,g);
+r=norm(P-projectToLine(P,lineThrough(A,B)));
+c1=circleWithCenter(P,r);
+setPlotRange(-0.5,2.5,-0.5,2.5);
+plotPoint(A,"A");
+plotPoint(B,"B");
+plotPoint(C,"C");
+plotSegment(A,B);
+plotSegment(B,C);
+plotSegment(A,C);
+plotPoint(P,"P");
+plotCircle(c1,"Lingkaran dalam"):
+\end{lstlisting}
+
+\section{Menggunakan EMT untuk Statistika}
+
+\subsection{Pengertian EMT untuk Statistika}
+EMT dapat digunakan untuk melakukan perhitungan dan visualisasi statistik. Pembahasan statistika pada materi ini meliputi statistik deskriptif, distribusi probabilitas, tabel distribusi frekuensi, pengolahan tabel, visualisasi data, regresi dan korelasi, simulasi Monte Carlo, serta pengujian hipotesis.
+
+\subsection{Statistik Deskriptif}
+Statistik deskriptif digunakan untuk menggambarkan atau meringkas sekumpulan data, antara lain rata-rata sampel $\bar{x} = \frac{1}{n}\sum_{i=1}^n x_i$ dan simpangan baku sampel $s = \sqrt{\frac{1}{n-1}\sum_{i=1}^n (x_i - \bar{x})^2}$. Contoh data pengukuran:
+\begin{lstlisting}
+M=[1000,1004,998,997,1002,1001,998,1004,998,997];
+mean(M)
+dev(M)
+boxplot(M):
+\end{lstlisting}
+Nilai rata-rata data tersebut adalah $\bar{x} = 999{,}9$ dan simpangan baku sampelnya sekitar $s \approx 2{,}7264$. Boxplot menggambarkan sebaran data berdasarkan kuartil dan membantu mengidentifikasi pencilan.
+
+\subsection{Distribusi Probabilitas}
+Distribusi probabilitas menjelaskan bagaimana peluang suatu nilai atau kejadian tersebar. Untuk distribusi normal $X \sim \mathcal{N}(\mu, \sigma^2)$, EMT menggunakan fungsi distribusi kumulatif $F(x) = P(X \le x)$ melalui perintah \texttt{normaldis(x,m,d)}.
+\begin{lstlisting}
+M=[1000,1004,998,997,1002,1001,998,1004,998,997];
+(1-normaldis(1005,mean(M),dev(M)))*100
+\end{lstlisting}
+Untuk data tersebut, peluang $P(X > 1005) = 1 - P(X \le 1005)$ adalah sekitar $3{,}07\%$ berdasarkan asumsi distribusi normal.
+
+Peluang suatu nilai berada di antara dua batas, yaitu $P(2 \le X \le 5) = F(5) - F(2)$ untuk $X \sim \mathcal{N}(1;\; 1{,}5^2)$, dapat dihitung dari selisih distribusi kumulatif.
+\begin{lstlisting}
+normaldis(5,1,1.5)-normaldis(2,1,1.5)
+\end{lstlisting}
+
+\subsection{Tabel Distribusi Frekuensi}
+Tabel distribusi frekuensi menyajikan data yang dikelompokkan ke dalam interval kelas beserta frekuensinya $f_i$ dan titik tengah kelas $m_i$.
+\begin{lstlisting}
+r=155.5:4:187.5;
+v=[22,71,136,169,139,71,32,8];
+plot2d(r,v,a=150,b=200,c=0,d=190,bar=1,style="/\\"):
+T:=r[1:8]' | r[2:9]' | v';
+writetable(T,labc=["from","to","count"])
+M=fold(r,[0.5,0.5]);
+{m,d}=meandev(M,v);
+\end{lstlisting}
+
+\subsection{Pengolahan Data dalam Bentuk Tabel}
+EMT dapat membuat tabel sederhana, menghitung nilai rata-rata kolom, dan menghitung frekuensi kategori.
+\begin{lstlisting}
+x=1:5;
+y=[10,15,20,25,30];
+T:=x'|y';
+writetable(T,labc=["Nomor","Nilai"])
+
+{x,count}=getstatistics([1,2,1,3,2,1,3,3,2]);
+x,count
+\end{lstlisting}
+
+\subsection{Visualisasi Data Statistik}
+Data dapat disajikan dalam bentuk diagram batang, diagram lingkaran, scatterplot, dan boxplot.
+\begin{lstlisting}
+% Diagram batang
+v=[10,15,8,20,12];
+columnsplot(v,lab=["A","B","C","D","E"]):
+
+% Diagram lingkaran
+v=[30,25,20,15,10];
+piechart(v,lab=["A","B","C","D","E"]):
+
+% Scatterplot
+x=normal(1,100);
+plot2d(x,x+rotright(x),>points,style=".."):
+
+% Boxplot
+p=normal(10,1000);
+boxplot(p):
+\end{lstlisting}
+
+\subsection{Regresi dan Korelasi}
+Regresi linear digunakan untuk mengetahui hubungan antara variabel bebas $x$ dan variabel terikat $y$ dalam bentuk garis lurus $\hat{y} = a + bx$.
+\begin{lstlisting}
+x=1:10;
+y=[2,3,1,5,6,3,7,8,9,8];
+p=polyfit(x,y,1);
+statplot(x,y,"b",xl="Regression");
+plot2d("evalpoly(x,p)",add=1,color=blue,style="--"):
+\end{lstlisting}
+Korelasi mengukur keeratan hubungan antara dua variabel ($r$ untuk koefisien korelasi Pearson dan $\rho$ untuk korelasi peringkat Spearman). EMT menyediakan fungsi \texttt{correl()} untuk korelasi dan \texttt{rankcorrel()} untuk korelasi peringkat.
+\begin{lstlisting}
+x=[1,2,3,4,5];
+y=[2,4,5,4,6];
+correl(x,y)
+rankcorrel(x,y)
+\end{lstlisting}
+
+\subsection{Simulasi Monte Carlo}
+Simulasi Monte Carlo menggunakan bilangan acak untuk memperkirakan hasil suatu proses. Contoh berikut menyimulasikan $N = 6.000$ kali pelemparan dadu bersisi enam dengan peluang teoretis tiap sisi $p = \frac{1}{6}$ (frekuensi harapan $1.000$).
+\begin{lstlisting}
+k=intrandom(1,6000,6);
+getmultiplicities(1:6,k)
+columnsplot(getmultiplicities(1:6,k));
+ygrid(1000,color=red):
+\end{lstlisting}
+
+\subsection{Pengujian Hipotesis}
+Pengujian hipotesis digunakan untuk menilai dugaan mengenai populasi ($H_0$ dan $H_1$) berdasarkan data sampel. Materi EMT memuat contoh uji chi-kuadrat dan uji-$t$.
+
+\subsubsection{Uji Chi-Kuadrat}
+Uji kesesuaian chi-kuadrat ($\chi^2 = \sum_{i=1}^k \frac{(O_i - E_i)^2}{E_i}$) digunakan untuk membandingkan frekuensi pengamatan $O_i$ dengan frekuensi harapan $E_i$. Contoh frekuensi pengamatan pelemparan dadu sebanyak $600$ kali adalah $90, 103, 114, 101, 103,$ dan $89$. Jika dadu adil, frekuensi harapan setiap sisi adalah $E_i = 100$.
+\begin{lstlisting}
+chitest([90,103,114,101,103,89],dup(100,6)')
+\end{lstlisting}
+Nilai \textit{p-value} pada contoh adalah sekitar $0{,}4988$. Pada taraf signifikansi $\alpha = 5\%$ ($0{,}05$), nilai tersebut lebih besar dari $0{,}05$ ($p > \alpha$) sehingga hipotesis nol ($H_0$) bahwa dadu mengikuti distribusi seragam tidak dapat ditolak.
+
+\subsubsection{Uji-$t$}
+Uji-$t$ satu sampel ($t = \frac{\bar{x} - \mu_0}{s/\sqrt{n}}$) dapat digunakan untuk menguji apakah rata-rata sampel berbeda secara signifikan dari nilai rata-rata populasi tertentu ($\mu_0 = 200$).
+\begin{lstlisting}
+s=200+normal(1,100)*10;
+ttest(mean(s),dev(s),100,200)
+\end{lstlisting}
+
+\clearpage
+\begin{center}
+  {\large\bfseries BAB III}\\[0.5ex]
+  {\Large\bfseries PENUTUP}
+\end{center}
+\addcontentsline{toc}{section}{BAB III. PENUTUP}
+\vspace{12pt}
+
+\section{Kesimpulan}
+Euler Math Toolbox (EMT) merupakan perangkat lunak yang dapat membantu penyelesaian dan pembelajaran matematika melalui komputasi numerik, komputasi simbolik, serta visualisasi. Berdasarkan materi yang telah dibahas, EMT dapat digunakan untuk operasi matematika dasar, manipulasi aljabar, penyelesaian persamaan, grafik tiga dimensi, kalkulus, geometri analitik, dan statistika. Penggunaan perintah EMT memungkinkan proses perhitungan dan visualisasi dilakukan secara lebih terstruktur sehingga hasilnya dapat diamati dan dipelajari.
+
+\section{Saran}
+Penggunaan EMT sebaiknya disertai pemahaman konsep matematika yang mendasarinya. Setiap perintah dan hasil komputasi perlu diperiksa kembali agar pengguna tidak hanya memperoleh jawaban, tetapi juga memahami proses penyelesaiannya. Selain itu, latihan secara berkala dan eksplorasi fitur EMT dapat membantu meningkatkan keterampilan dalam menggunakan perangkat lunak matematika.
+\clearpage
+\end{document}

@@ -1,0 +1,434 @@
+﻿% ==========================================
+%% Nama : Ifnidha Linggar Aulia
+%% NIM  : 25030630053
+%% ==========================================
+% 
+% * Kalkulus dengan Software Euler Math Toolbox (EMT)
+% 
+% ** Pengertian Kalkulus
+% 
+% Kalkulus merupakan cabang matematika yang mempelajari perubahan suatu
+% fungsi dan akumulasi suatu besaran. Kalkulus memiliki dua konsep
+% utama, yaitu diferensial (turunan) dan integral.
+% 
+% Dalam pembelajaran kalkulus, terdapat beberapa materi yang dipelajari,
+% antara lain:
+% 
+% . Fungsi aljabar, trigonometri, eksponensial, dan logaritma.
+% 
+% . Limit fungsi.
+% 
+% . Turunan fungsi.
+% 
+% . Integral tak tentu.
+% 
+% . Integral tentu dan aplikasinya.
+% 
+% . Barisan dan deret.
+% 
+% ** Mengenal Perintah Dasar EMT
+%% 1. Perintah "=" atau ":=" untuk memberikan nilai pada variabel.
+%% 2. Perintah "&=" untuk mendefinisikan fungsi simbolik.
+%% 3. Perintah "&&=" untuk mendefinisikan fungsi simbolik murni.
+%% 4. Perintah "function" untuk mendefinisikan fungsi.
+%% 5. Perintah "sqrt(x)" untuk menghitung akar kuadrat.
+%% 6. Perintah "sin(x)" untuk menghitung sinus.
+%% 7. Perintah "cos(x)" untuk menghitung cosinus.
+%% 8. Perintah "exp(x)" untuk menghitung eksponensial.
+%% 9. Perintah "log(x)" untuk menghitung logaritma natural.
+%% 10. Perintah "integate(f,x)" untuk menghitung integral.
+%% 11. Perintah "limit(f,x,a)" untuk menghitung limit.
+%% 12. Perintah "plot2d()" untuk menggambar grafik dua dimensi.
+%% 13. Perintah "plot3d()" untuk menggambar grafik tiga dimensi.
+%% 14. Perintah "sum()" untuk menghitung jumlah elemen atau deret.
+% 
+% ** Contoh
+>a:=5;
+>b:=3;
+>a^2+b^2
+34
+% ** Fungsi
+%% Fungsi adalah suatu aturan yang menghubungkan setiap anggota daerah
+% asal (domain) dengan tepat satu anggota daerah kawan (kodomain).
+% 
+% Dalam EMT, fungsi dapat didefinisikan dengan beberapa cara, yaitu:
+% 
+% . nama_fungsi := rumus untuk fungsi numerik.
+% 
+% . nama_fungsi &= rumus untuk fungsi simbolik yang juga dapat dihitung
+% secara numerik.
+% 
+% . nama_fungsi &&= rumus untuk fungsi simbolik murni.
+% 
+% . Menggunakan program atau prosedur EMT.
+% 
+% ** Jenis-Jenis Fungsi
+% 
+% A. Fungsi Aljabar
+% 
+% Fungsi aljabar merupakan fungsi yang dibentuk dari operasi aljabar,
+% seperti penjumlahan, pengurangan, perkalian, pembagian, dan
+% perpangkatan.
+%% Contoh:
+>function f(x) := 2*x^2+3*x-5
+>f(2), f(3), f(4)
+9
+22
+39
+% B. Fungsi Trigonometri
+% 
+% Fungsi trigonometri merupakan fungsi yang berkaitan dengan
+% perbandingan sudut dalam segitiga atau lingkaran.
+% 
+% Beberapa fungsi trigonometri dalam EMT:
+% 
+%  sin(x) = sinus.
+% 
+%  cos(x) = cosinus.
+% 
+%  tan(x) = tangen.
+%% Contoh:
+>function f(x) := sin(x)+cos(x)
+>f(0), f(pi/4), f(pi/2)
+1
+1.41421356237
+1
+>plot2d("sin(x)+cos(x)",-2*pi,2*pi):
+ %image% TugasAplikom5Ifnidha25030630053-001.png
+% C. Fungsi Eksponensial
+% 
+% Fungsi eksponensial merupakan fungsi yang variabelnya berada pada
+% bagian pangkat.
+%% Contoh:
+>function f(x) := exp(x)
+>f(0), f(1), f(2)
+1
+2.71828182846
+7.38905609893
+>plot2d("exp(x)",-3,3):
+ %image% TugasAplikom5Ifnidha25030630053-002.png
+% D. Fungsi Logaritma
+% 
+% ungsi logaritma merupakan fungsi kebalikan dari fungsi eksponensial.
+%% Contoh:
+>function f(x) := log(x)
+>f(1), f(E), f(E^2)
+0
+1
+2
+>plot2d("log(x)",0.1,5):
+ %image% TugasAplikom5Ifnidha25030630053-003.png
+% ** Komposisi Fungsi
+% 
+% Komposisi fungsi merupakan penggabungan dua fungsi atau lebih, yaitu
+% memasukkan suatu fungsi ke dalam fungsi lainnya.
+%% Contoh:
+>function f(x) := 2*x^2+1
+>function g(x) := x+3
+>f(g(2)), g(f(2))
+51
+12
+% ** LIMIT FUNGSI
+%% Limit merupakan nilai yang didekati oleh suatu fungsi ketika variabel
+% bebas mendekati nilai tertentu.
+% 
+% ** Jenis-Jenis Limit
+%% A. Limit Fungsi pada Suatu Titik
+%% Contoh:
+>$showev('limit((x^2-4)/(x-2),x,2))
+ %image% TugasAplikom5Ifnidha25030630053-004.png
+% // latex: \lim_{x\rightarrow 2}{\frac{x^2-4}{x-2}}=4
+% B. Limit Trigonometri
+% 
+% Contoh:
+>$showev('limit(sin(x)/x,x,0))
+ %image% TugasAplikom5Ifnidha25030630053-005.png
+% // latex: \lim_{x\rightarrow 0}{\frac{\sin x}{x}}=1
+>plot2d("sin(x)/x",-pi,pi):
+ %image% TugasAplikom5Ifnidha25030630053-006.png
+% C. Limit Tak Hingga
+% 
+% imit tak hingga merupakan limit ketika variabel mendekati tak hingga
+% positif atau negatif.
+%% Contoh:
+>$showev('limit((2*x+1)/(x+3),x,inf))
+ %image% TugasAplikom5Ifnidha25030630053-007.png
+% // latex: \lim_{x\rightarrow \infty }{\frac{2\,x+1}{x+3}}=2
+% D. Limit Kiri dan Limit Kanan
+% 
+% Limit kiri merupakan nilai fungsi ketika x mendekati suatu titik dari
+% sebelah kiri, sedangkan limit kanan merupakan nilai fungsi ketika x
+% mendekati titik tersebut dari sebelah kanan.
+% 
+% 
+% Dalam EMT, pilihan arah limit menggunakan:
+% 
+% -minus untuk limit kiri.
+% 
+% -plus untuk limit kanan.
+%% Contoh
+>$showev('limit(x^2+1,x,2,minus))
+ %image% TugasAplikom5Ifnidha25030630053-008.png
+% // latex: \lim_{x\uparrow 2}{x^2+1}=5
+>$showev('limit(x^2+1,x,2,plus))
+ %image% TugasAplikom5Ifnidha25030630053-009.png
+% // latex: \lim_{x\downarrow 2}{x^2+1}=5
+% E. Menggambar Grafik Limit
+% 
+% Grafik dapat digunakan untuk mengamati perilaku fungsi ketika
+% mendekati titik tertentu.
+% 
+% Contoh:
+>function f(x) := (x^2-9)/(x-3)
+>plot2d("f(x)",0,6):
+ %image% TugasAplikom5Ifnidha25030630053-010.png
+>$showev('limit((x^2-9)/(x-3),x,3))
+ %image% TugasAplikom5Ifnidha25030630053-011.png
+% // latex: \lim_{x\rightarrow 3}{\frac{x^2-9}{x-3}}=6
+% ** TURUNAN FUNGSI
+%% Turunan merupakan konsep kalkulus yang digunakan untuk mengetahui
+% tingkat perubahan suatu fungsi terhadap variabel bebasnya.
+% 
+% 
+% Turunan dapat digunakan untuk:
+% 
+% Menentukan kecepatan perubahan suatu besaran.
+% 
+% Menentukan gradien garis singgung kurva.
+% 
+% Menentukan nilai maksimum dan minimum fungsi.
+% 
+% Menganalisis kenaikan dan penurunan suatu fungsi.
+% 
+% Contoh:
+>function f(x) &= 3*x^3+2*x^2-5*x+7
+
+                           3      2
+                        3 x  + 2 x  - 5 x + 7
+
+>$showev('diff(f(x),x))
+ %image% TugasAplikom5Ifnidha25030630053-012.png
+% // latex: \frac{d}{d\,x}\,\left(3\,x^3+2\,x^2-5\,x+7\right)=9\,x^2+4\,x-5
+>$showev('limit(((x+h)^2-x^2)/h,h,0))
+ %image% TugasAplikom5Ifnidha25030630053-013.png
+% // latex: \lim_{h\rightarrow 0}{\frac{\left(x+h\right)^2-x^2}{h}}=2\,x
+>function f(x) &= sin(x)*cos(x)
+
+                            cos(x) sin(x)
+
+>$showev('diff(f(x),x))
+ %image% TugasAplikom5Ifnidha25030630053-014.png
+% // latex: \frac{d}{d\,x}\,\left(\cos x\,\sin x\right)=\cos ^2x-\sin ^2x
+>function f(x) &= exp(2*x)
+
+                                  2 x
+                                 E
+
+>$showev('diff(f(x),x))
+ %image% TugasAplikom5Ifnidha25030630053-015.png
+% // latex: \frac{d}{d\,x}\,e^{2\,x}=2\,e^{2\,x}
+>function f(x) &= log(x)^5
+
+                                  5
+                               log (x)
+
+>$showev('diff(f(x),x))
+ %image% TugasAplikom5Ifnidha25030630053-016.png
+% // latex: \frac{d}{d\,x}\,\log ^5x=\frac{5\,\log ^4x}{x}
+>function f(x) &= x^2
+
+                                   2
+                                  x
+
+>function df(x) &= diff(f(x),x)
+
+
+                                 2 x
+
+>plot2d(["f(x)","df(x)"],-5,5,color=[blue,red]):
+ %image% TugasAplikom5Ifnidha25030630053-017.png
+>function f(x) &= x^2-4*x+3
+
+                              2
+                             x  - 4 x + 3
+
+>function df(x) &= diff(f(x),x)
+
+                               2 x - 4
+
+>function d2f(x) &= diff(df(x),x)
+
+                                  2
+
+>$showev('solve(df(x)=0,x))
+ %image% TugasAplikom5Ifnidha25030630053-018.png
+% // latex: {\it solve}\left(2\,x-4=0 , x\right)=\left[ x=2 \right] 
+>$showev('f(2))
+ %image% TugasAplikom5Ifnidha25030630053-019.png
+% // latex: f\left(2\right)=-1
+>plot2d(["f(x)","df(x)"],-1,5,color=[blue,red]):
+ %image% TugasAplikom5Ifnidha25030630053-020.png
+% ** Integral Tak Tentu
+%% Integral tak tentu adalah integral yang tidak memiliki batas bawah dan
+% batas atas.
+% 
+% Contoh:
+>function f(x) &= cos(2*x+5)
+
+                             cos(2 x + 5)
+
+>$showev('integrate(f(x),x))
+ %image% TugasAplikom5Ifnidha25030630053-021.png
+% // latex: \int {\cos \left(2\,x+5\right)}{\;dx}=\frac{\sin \left(2\,x+5  \right)}{2}
+>function f(x) &= exp(3*x)
+
+                                  3 x
+                                 E
+
+>$showev('integrate(f(x),x))
+ %image% TugasAplikom5Ifnidha25030630053-022.png
+% // latex: \int {e^{3\,x}}{\;dx}=\frac{e^{3\,x}}{3}
+>function f(x) &= 2*x+1
+
+                               2 x + 1
+
+>$showev('integrate(f(x),x,1,3))
+ %image% TugasAplikom5Ifnidha25030630053-023.png
+% // latex: \int_{1}^{3}{2\,x+1\;dx}=10
+>function f(x) &= x^2
+
+                                   2
+                                  x
+
+>$showev('integrate(f(x),x,0,2))
+ %image% TugasAplikom5Ifnidha25030630053-024.png
+% // latex: \int_{0}^{2}{x^2\;dx}=\frac{8}{3}
+>x=0:0.05:2;
+>plot2d(x,f(x),>bar,>filled,fillcolor=orange,style="-"):
+ %image% TugasAplikom5Ifnidha25030630053-025.png
+>function f(x) &= exp(-x^2)
+
+                                    2
+                                 - x
+                                E
+
+>x=0:0.1:pi-0.1;
+>plot2d(x,f(x+0.1),>bar);
+>plot2d("f(x)",0,pi,>add):
+ %image% TugasAplikom5Ifnidha25030630053-026.png
+% ** APLIKASI INTEGRAL
+%% Integral tentu tidak hanya digunakan untuk menghitung luas di bawah
+% kurva, tetapi juga dapat diterapkan untuk menghitung luas daerah
+% antara dua kurva, volume benda putar, dan panjang kurva.
+% 
+% ** Luas Daerah yang Dibatasi Dua Kurva
+%% Contoh:
+>// Menentukan titik potong
+>$&solve(f(x)=g(x),x)
+ %image% TugasAplikom5Ifnidha25030630053-027.png
+% // latex: \left[ g\left(x\right)=e^ {- x^2 } \right] 
+>// Menghitung selisih fungsi
+>function h(x) &= f(x)-g(x)
+
+                                 2
+                              - x
+                             E     - g(x)
+
+>// Menghitung luas daerah pertama
+>$showev('integrate(h(x),x,-1,0))
+ %image% TugasAplikom5Ifnidha25030630053-028.png
+% // latex: \int_{-1}^{0}{e^ {- x^2 }-g\left(x\right)\;dx}=\int_{-1}^{0}{e^ {-   x^2 }-g\left(x\right)\;dx}
+>// Menghitung luas daerah kedua
+>$showev('integrate(-h(x),x,0,1))
+ %image% TugasAplikom5Ifnidha25030630053-029.png
+% // latex: \int_{0}^{1}{g\left(x\right)-e^ {- x^2 }\;dx}=\int_{0}^{1}{g\left(x  \right)-e^ {- x^2 }\;dx}
+>// Menghitung luas total
+>1/4+1/4
+0.5
+>// Menggambar kedua kurva
+>plot2d(["x^3","x"],-1.5,1.5,-1.5,1.5):
+ %image% TugasAplikom5Ifnidha25030630053-030.png
+>x=-1:0.01:0;
+>plot2d(x,f(x),>bar,>filled,style="-",fillcolor=orange,>grid);
+>plot2d("x",-1,0,>add):
+ %image% TugasAplikom5Ifnidha25030630053-031.png
+>x=0:0.01:1;
+>plot2d(x,g(x),>bar,>filled,style="-",fillcolor=orange,>grid);
+>plot2d("x^3",0,1,>add):
+ %image% TugasAplikom5Ifnidha25030630053-032.png
+% ** Volume Benda Putar
+%% Volume benda putar merupakan volume yang terbentuk ketika suatu daerah
+% di bawah kurva diputar mengelilingi suatu sumbu.
+% 
+% 
+% Dalam dokumen, pembahasan menggunakan metode cakram dengan sumbu putar
+% berupa sumbu-x.
+%% Contoh:
+>function m(x) &= x^2+1
+
+                                 2
+                                x  + 1
+
+>$showev('integrate(pi*(m(x))^2,x,0,2))
+ %image% TugasAplikom5Ifnidha25030630053-033.png
+% // latex: \pi\,\int_{0}^{2}{\left(x^2+1\right)^2\;dx}=\frac{206\,\pi}{15}
+>plot2d("m(x)",0,2,0,6,>filled,style="/\\",grid=6):
+ %image% TugasAplikom5Ifnidha25030630053-034.png
+>plot3d("m(x)",0,2,-1,1,>rotate,angle=6.3,>hue,>contour,color=redgreen,height=11):
+ %image% TugasAplikom5Ifnidha25030630053-035.png
+% ** Panjang Kurva
+%% Panjang kurva merupakan panjang lintasan suatu grafik fungsi pada
+% interval tertentu.
+%% Contoh:
+>function d(x) &= x^2-x+1
+
+                               2
+                              x  - x + 1
+
+>// Menentukan turunan pertama
+>function dd(x) &= diff(d(x),x)
+
+                               2 x - 1
+
+>// Menentukan fungsi dalam integral
+>function q(x) &= dd(x)^2
+
+                                       2
+                              (2 x - 1)
+
+>// Menghitung panjang kurva
+>$showev('integrate(sqrt(1+q(x)),x,1,3))
+ %image% TugasAplikom5Ifnidha25030630053-036.png
+% // latex: \int_{1}^{3}{\sqrt{\left(2\,x-1\right)^2+1}\;dx}=\frac{  {\rm asinh}\; 5+5\,\sqrt{26}}{4}-\frac{{\rm asinh}\; 1+\sqrt{2}}{4}
+>plot2d("d(x)",-1,4):
+ %image% TugasAplikom5Ifnidha25030630053-037.png
+% ** BARISAN DAN DERET
+%% Barisan merupakan susunan bilangan yang memiliki pola atau aturan
+% tertentu.
+%% Contoh:
+>1:10
+[1,  2,  3,  4,  5,  6,  7,  8,  9,  10]
+>1:2:20
+[1,  3,  5,  7,  9,  11,  13,  15,  17,  19]
+% ** Deret
+%% Deret merupakan penjumlahan suku-suku suatu barisan.
+%% Contoh:
+>sum(1:10)
+55
+>sum(1:2:30)
+225
+>&assume(abs(x)<1);
+>$showev('sum(2*(1/2)^k,k,0,inf))
+ %image% TugasAplikom5Ifnidha25030630053-038.png
+% // latex: \sum_{k=0}^{\infty }{2^{1-k}}=\sum_{k=0}^{\infty }{2^{1-k}}
+>a=1:5;
+>// Jumlah seluruh elemen
+>sum(a)
+15
+>// Jumlah kumulatif
+>cumsum(a)
+[1,  3,  6,  10,  15]
+>// Selisih antar elemen
+>differences(a)
+[1,  1,  1,  1]
+>

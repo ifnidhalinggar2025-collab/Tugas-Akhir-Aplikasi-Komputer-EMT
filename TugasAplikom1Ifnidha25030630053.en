@@ -1,0 +1,138 @@
+﻿% ==========================================
+%% Nama : Ifnidha Linggar Aulia
+%% NIM  : 25030630053
+%% ==========================================
+>
+% * Pengenalan Software Matematika
+% 
+% ** Definisi
+%% Perkembangan teknologi komputer telah mengubah lanskap penyelesaian
+% masalah matematika. Pemecahan kalkulasi rumit yang dahulu membutuhkan
+% waktu berhari-hari secara manual, kini dapat diselesaikan dalam
+% hitungan detik.
+% 
+% Software matematika adalah program komputer yang dirancang khusus
+% untuk memodelkan, menganalisis, memvisualisasikan, dan menyelesaikan
+% perhitungan matematis. Software ini tidak hanya berfungsi sebagai alat
+% hitung cepat, melainkan sebagai laboratorium virtual untuk eksperimen,
+% visualisasi konsep, dan pemenuhan kebutuhan riset serta industri.
+% 
+% ** Fungsi
+%% Secara umum, perangkat lunak matematika di dunia akademik dan industri
+% dibagi menjadi empat kategori utama:
+% 
+% 1. Computer Algebra System (CAS) / Komputasi Simbolik 
+% 
+%    1. Karakteristik: Menyelesaikan matematika dengan mempertahankan
+% simbol aljabar. Perangkat ini menghasilkan solusi eksak (berupa rumus
+% atau pecahan murni), bukan pendekatan angka desimal.
+% 
+%    2. Kemampuan: Faktorisasi, ekspansi polinomial, turunan/integral
+% simbolik, dan penyederhanaan rumus aljabar kompleks.
+% 
+% Contoh: Wolfram Mathematica, Maplesoft Maple, dan Maxima.
+% 
+% 2. Software Komputasi Numerik
+%%    1. Karakteristik: Fokus pada manipulasi matriks, pendekatan angka
+% desimal (aproksimasi), analisis statistik, dan algoritma optimasi
+% untuk data berskala besar.
+% 
+%    2. Kemampuan: Metode numerik, simulasi teknik, estimasi error, dan
+% pemrosesan sinyal.
+% 
+% Contoh: MATLAB, GNU Octave, dan Scilab.
+% 
+% 3. Geometry Dinamis & Grafis Interaktif
+%%    1. Karakteristik: Memungkinkan pengguna membuat konstruksi titik,
+% garis, bidang, dan kurva yang dapat digeser secara real-time untuk
+% memahami sifat-sifat geometri.
+% 
+%    2. Kemampuan: Pembelajaran visual geometri, kalkulus dasar, dan
+% grafik fungsi interaktif.
+% 
+% Contoh: GeoGebra dan Cabri Geometry.
+% 
+% 4. Bahasa Pemrograman Umum untuk Matematika
+%%    1. Karakteristik: Penggunaan bahasa pemrograman umum yang dibekali
+% pustaka (library) khusus untuk kalkulasi matematika tingkat tinggi dan
+% data science.
+% 
+% Contoh: Python (menggunakan library NumPy, SciPy, dan SymPy) serta
+% Julia.
+>
+% * Software Euler Math Toolbox (EMT)
+% 
+% ** Definisi
+%% Euler Math Toolbox (EMT) adalah platform komputasi matematika gratis
+% (open-source) yang sangat tangguh. Perangkat lunak ini dirancang
+% pertama kali pada tahun 1988 oleh Prof. René Grothmann, seorang
+% profesor matematika dari Universitas Eichstätt, Jerman. Nama software
+% ini diambil dari Leonhard Euler, salah satu matematikawan paling
+% produktif dan berpengaruh dalam sejarah dunia.
+% 
+% ** Konsep Dual Engine (Dua Mesin)
+%% Kelebihan utama EMT dibanding software matematika lainnya terletak
+% pada arsitektur hibridanya. EMT menggabungkan dua kernel (mesin
+% pengolah) utama ke dalam satu antarmuka tunggal:
+% 
+% 1. Kernel Internal EMT (Numerik): Ditulis dalam bahasa C/C++, sangat
+% cepat dalam mengolah matriks, perhitungan pecahan desimal, matematika
+% interval, fungsi kompleks, dan pembuatan grafik. Gaya bahasanya sangat
+% mirip dengan MATLAB.
+% 
+% 2. Kernel Maxima (Simbolik): Maxima adalah software CAS legendaris
+% yang dikembangkan oleh MIT. EMT mengintegrasikan Maxima di latar
+% belakang untuk menangani semua perintah aljabar murni secara otomatis
+% saat pengguna meminta komputasi simbolik.
+% 
+% ** Keunggulan Utama EMT
+%% 1. Ringan dan Gratis: Menggunakan lisensi GNU (GPL), tidak membutuhkan
+% spesifikasi komputer yang tinggi, dan sepenuhnya bebas biaya.
+%% 2. Antarmuka Berbasis Notebook: Hasil komputasi berupa teks
+% penjelasan,    rumus matematis bergaya LaTeX, dan grafik visual dapat
+% disatukan    dalam satu dokumen utuh (file berekstensi .en).
+%% 3. Akurasi Tinggi dengan Interval Aritmatika: Mampu mendeteksi dan
+% meminimalkan kesalahan pembulatan (rounding error) pada komputasi
+% numerik.
+%% 4. Ekstensi Fleksibel: Dapat diintegrasikan dengan bahasa C, Python,
+% serta POV-Ray (untuk merender grafis 3D kualitas tinggi).
+% 
+% **  PERINTAH DAN TIPE KOMPUTASI DI EMT
+%% 1. Komputasi Numerik
+%%    Secara bawaan, EMT akan menghitung ekspresi matematika menggunakan
+% metode numerik. Hasil yang dikeluarkan berupa angka desimal terdekat.
+%%    1. Aritmatika: Mendukung operator dasar seperti penjumlahan (+),
+% pengurangan (-), perkalian (*), pembagian (/), dan pangkat (^).
+%%    2. Konstanta: Memiliki konstanta bawaan seperti pi (\[\pi \]) dan E
+% (bilangan Euler \[e\]).
+%%    3. Fungsi: Menyediakan fungsi trigonometri dan logaritma seperti
+% sin      (), cos(), log(), dan akar kuadrat sqrt().
+% 
+% 2. Komputasi Simbolik
+%%    Ketika ingin menyelesaikan masalah tanpa mengubahnya menjadi
+% desimal  (misalnya membiarkan hasil berupa variabel atau pecahan
+% murni), EMT   menggunakan bantuan mesin Maxima. Di sini bisa
+% melakukan:
+%%    1. Ekspansi & Faktorisasi: Menguraikan bentuk kuadrat atau pangkat
+% tinggi seperti \((x+y)^3\).
+%%    2. Penyederhanaan Rumus: Mengurangi pecahan aljabar yang rumit
+% menjadi bentuk paling sederhana.
+%%    3. Kalkulus Simbolik: Menghitung turunan (diferensial) fungsi,
+% serta       integral (baik integral tak tentu maupun integral tentu
+% dengan       batas atas dan bawah) secara analitis. 
+% 
+% 3. Visualisasi Grafik 2D dan 3D
+%%    EMT memiliki perintah bawaan untuk memplot fungsi matematika.
+% Grafik    dua dimensi (2D) digunakan untuk melihat tren garis atau
+% kurva pada    bidang kartesius. Sementara grafik tiga dimensi (3D)
+% digunakan untuk    menampilkan objek ruang atau fungsi permukaan
+% (surface plot) yang    dapat diputar sudut pandangnya secara
+% interaktif.
+% 
+% ** Kesimpulan
+%% Pemahaman terhadap perangkat lunak matematika seperti Euler Math
+% Toolbox (EMT) merupakan kompetensi penting di era komputasi modern.
+% Melalui perpaduan analisis numerik secepat MATLAB dan kemampuan
+% aljabar eksak setajam Maxima, EMT terbukti menjadi alat bantu belajar
+% dan riset mandiri yang ideal bagi pelajar, pendidik, maupun ilmuwan.
+>

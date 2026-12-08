@@ -1,0 +1,294 @@
+﻿% ==========================================
+%% Nama : Ifnidha Linggar Aulia
+%% NIM  : 25030630053
+%% ==========================================
+>
+% * Euler Math Toolbox (EMT)
+% 
+% Euler Math Toolbox (EMT) adalah perangkat lunak matematika bermutu
+% tinggi yang bersifat free dan open-source berbasis GNU General Public
+% License. Dikembangkan sejak tahun 1988 oleh René Grothmann, seorang
+% profesor matematika asal Jerman, EMT dirancang sebagai alternatif
+% tangguh untuk MATLAB guna menangani perhitungan numerik sekaligus
+% simbolik.
+% 
+% 
+% Perangkat lunak ini banyak digunakan di sekolah dan universitas untuk
+% pengajaran maupun penelitian di bidang kalkulus, optimisasi, matriks,
+% serta statistik.
+% 
+% ** Fitur Utama Euler Math Toolbox
+% 
+% 1. Komputasi Numerik & Bahasa Matriks: EMT menggunakan bahasa matriks
+% terinterpretasi mirip MATLAB untuk manipulasi vektor, ruang kompleks,
+% matriks jarang (sparse matrices), dan kalkulasi data besar secara
+% efisien
+% 
+% 2. Komputasi Simbolik (Sistem Aljabar Komputer): Terintegrasi secara
+% bawaan (seamless) dengan Maxima, sistem aljabar komputer bersumber
+% terbuka yang kuat. Hal ini memungkinkan pengguna melakukan turunan,
+% integral, aljabar linear, dan penyederhanaan rumus secara analitis.
+% 
+% 3. Visualisasi Grafis 2D dan 3D: Menyediakan rendering grafik
+% matematika berkualitas tinggi, animasi kurva, pembuat permukaan
+% parametrik 3D, serta integrasi dengan raytracer POV-Ray untuk tampilan
+% objek 3D yang fotorealistik.
+% 
+% 4. Aritmatika Interval: Menjamin keakuratan matematis serta estimasi
+% galat (error margin) yang ketat lewat kalkulasi berbasis interval
+% angka.
+% 
+% 5. Antarmuka Notebook ala Markdown: Menggabungkan baris perintah
+% eksekusi matematika dengan teks naratif berformat Markdown, render
+% formula ilmiah berbasis LaTeX, serta visualisasi grafik tersemat
+% langsung (embedded) di satu lembar kerja.
+>
+% * OPERASI DAN FUNGSI MATEMATIKA DASAR
+>
+% ** Perhitungan dengan Berbagai Operasi Dasar
+%% EMT dapat digunakan sebagai kalkulator cerdas. Operasi dasar
+% menggunakan simbol standar: + (tambah), - (kurang), * (kali), /
+% (bagi), dan ^ (pangkat).
+>2 * (5 + 3) / 4
+4
+>3^4 - 12
+69
+>
+% ** Fungsi Matematika Bawaan (Built-in)
+% 
+% MT menyediakan fungsi-fungsi trigonometri, logaritma, dan kalkulus
+% dasar. Ingat bahwa argumen untuk trigonometri menggunakan satuan
+% radian.
+>sin(pi/2) + cos(pi)
+0
+>log(exp(1))
+1
+>sqrt(144)
+12
+>
+% ** Membuat Fungsi Satu Baris
+>function f(x) := x^2 + 3*x - 5
+>f(2)
+5
+>function f(a) := sin(a) / a
+>f(pi/2)
+0.636619772368
+>
+% ** Operasi Dasar Bilangan Kompleks
+>z1 = 3 + 4i; z2 = 1 - 2i;
+>z1 + z2
+4+2i
+>z1 * z2
+11-2i
+>
+% ** Fungsi Khusus Bilangan Kompleks
+>
+>z1:=3+4i
+3+4i
+% Mengambil bagian real
+>re(z1)  
+3
+% Mengambil bagian imajiner
+>im(z1)
+4
+% Menghitung modulus/nilai mutlak
+>abs(z1)
+5
+>arg(z1)
+0.927295218002
+% Menghitung argumen (sudut dalam radian)
+>
+% ** Menjabarkan Ekspresi (expand)
+>&expand((x + 3) * (x - 5))
+
+                             2
+                            x  - 2 x - 15
+
+>&expand((a + b)^3)
+
+                       3        2      2      3
+                      b  + 3 a b  + 3 a  b + a
+
+>
+% ** Menyederhanakan Ekspresi (ratsimp / radcan)
+>&ratsimp((x^2 - 1) / (x + 1))
+
+                                x - 1
+
+>
+% ** Memfaktorkan Ekspresi (factor)
+>&factor(x^2 - 5*x + 6)
+
+                           (x - 3) (x - 2)
+
+>
+% ** Menyelesaikan Persamaan Tunggal
+% 
+% Penyelesaian Simbolik
+>&solve(x^2 - 4 = 0, x)
+
+                           [x = - 2, x = 2]
+
+% Penyelesaian Numerik
+>solve("x^2 - 4", 1)
+2
+>
+% ** Menyelesaikan Sistem Persamaan Linear (SPL)
+>&solve(x^2 - 3*x + 2 = 0, x)
+
+                            [x = 1, x = 2]
+
+>plot2d("x^2 - 3*x + 2", a=-1, b=4):
+ %image% pertemuan 2 fix-001.png
+>&solve([x+y=5, 2*x-y=1], [x,y])
+
+                           [[x = 2, y = 3]]
+
+>inv(A).B
+            2 
+            3 
+>
+% ** Menyelesaikan Pertidaksamaan dan Sistem Pertidaksamaan
+>&solve(x^2 - 3*x + 2 = 0, x)
+
+                            [x = 1, x = 2]
+
+>plot2d("x^2 - 3*x + 2", -1, 4):
+ %image% pertemuan 2 fix-002.png
+>
+% ** MANIPULASI EKSPRESI ALJABAR
+>
+% 
+% 1. Menjabarkan / Memperluas Ekspresi (expand)
+%% Pengertian: Operasi aljabar untuk mengalikan suku-suku dalam tanda
+% kurung (distributif) sehingga menghasilkan deretan suku tunggal
+% (polinomial).
+% 
+% sintaks: mx: expand(ekspresi)
+% 
+% contoh Soal: Jabarkan bentuk aljabar berikut: (x+4)^3
+>&expand((x + 4)^3)
+
+
+                         3       2
+                        x  + 12 x  + 48 x + 64
+
+>
+% 
+% 2. Memfaktorkan (factor)
+%% Pengertian: Kebalikan dari expand. Operasi ini memecah persamaan
+% polinomial menjadi perkalian suku-suku yang lebih sederhana atau
+% derajat yang lebih rendah.
+% 
+% sintaks: mx: factor(ekspresi)
+% 
+% Contoh Soal: Faktorkan persamaan kuadrat berikut: (x^2 - 7x + 12)
+>&factor(x^2 - 7*x + 12)
+
+                           (x - 4) (x - 3)
+
+>
+% 
+% 3. Menyederhanakan Pecahan Aljabar (ratsimp)
+%% Pengertian: Rational Simplify. Berfungsi menyamakan penyebut pada
+% pecahan aljabar, menjumlahkannya, dan membagi faktor yang sama antara
+% pembilang dan penyebut secara otomatis.
+% 
+% sintaks: mx: ratsimp(ekspresi_pecahan)
+% 
+% 
+% ontoh Soal: Sederhanakan bentuk 1/x + 2/x+1
+>$ratsimp(1/x + 2/(x + 1))
+ %image% pertemuan 2 fix-003.png
+% // latex: \frac{3\,x+1}{x^2+x}
+>
+% ** PENYELESAIAN PERSAMAAN TUNGGAL (AKAR ALJABAR)
+>
+% 
+% 1. Solusi Eksak Simbolik (solve)
+%% Pengertian: Mencari nilai variabel pengganti yang membuat persamaan
+% bernilai benar. Hasil disajikan dalam bentuk pecahan atau akar murni
+% (bukan desimal).
+% 
+% sintaks: mx: solve(persamaan, variabel)
+% 
+% contoh Soal: Tentukan akar-akar eksak dari persamaan kuadrat
+% 2x^2-5x+1=0
+>$solve(2*x^2 - 5*x + 1 = 0, x)
+ %image% pertemuan 2 fix-004.png
+% // latex: \left[ x=\frac{5-\sqrt{17}}{4} , x=\frac{\sqrt{17}+5}{4} \right] 
+>
+% 
+% 2. Solusi Pendekatan Numerik (solve / bisect)
+%% Pengertian: Ketika persamaan aljabar terlalu rumit (misal polinomial
+% derajat 5 ke atas), pencarian akar dilakukan lewat iterasi numerik
+% untuk menghasilkan angka desimal terdekat.
+% 
+% sintaks:
+%% • solve("fungsi", tebakan_awal)
+%% • bisect("fungsi", batas_bawah, batas_atas)
+% 
+% contoh Soal: Cari akar desimal dari persamaan non-linier x^5+x-1=0 di
+% sekitar angka 1.
+>solve("x^5 + x - 1", 1)
+0.754877666247
+>
+% ** SISTEM PERSAMAAN LINEAR DAN NON-LINEAR
+>
+% 1. Sistem Persamaan Linear (SPL)
+%% Pengertian: Kumpulan dua atau lebih persamaan linear dengan beberapa
+% variabel tak diketahui yang harus dipecahkan secara simultan
+% (serentak).
+% 
+% sintaks: mx: solve([persamaan1, persamaan2, ...], [variabel1,
+% variabel2, ...])
+% 
+% contoh Soal: Selesaikan SPL 3 variabel berikut:
+>$solve([2*x + y - z = 2, x - y + 2*z = 7, 3*x + 2*y - z = 4], [x, y, z])
+ %image% pertemuan 2 fix-005.png
+% // latex: \left[ \left[ x=\frac{9}{4} , y=-\frac{1}{4} , z=\frac{9}{4}   \right]  \right] 
+>
+% 2. Sistem Persamaan Non-Linear
+%% Pengertian: Mencari titik temu (potong) antara fungsi melengkung
+% dengan garis atau fungsi melengkung lainnya.
+% 
+% contoh Soal: Cari titik potong antara lingkaran x^2 + y^2 = 10 dan
+% garis lurus y = x + 2.
+>$solve([x^2 + y^2 = 10, y = x + 2], [x, y])
+ %image% pertemuan 2 fix-006.png
+% // latex: \left[ \left[ x=1 , y=3 \right]  , \left[ x=-3 , y=-1 \right]    \right] 
+>
+% **  ALJABAR LINEAR (MATRIKS DAN VEKTOR)
+>
+% 1. Membuat Matriks dan Mencari Nilai Determinan (det)
+%% Pengertian: Determinan adalah nilai skalar yang dihasilkan dari
+% matriks persegi yang menunjukkan sifat-sifat matriks tersebut (apakah
+% punya invers atau tidak).
+% 
+% sintaks: det(nama_matriks)
+%% contoh Soal: Hitung determinan matriks
+>M = [1, 3; 2, 8]
+            1             3 
+            2             8 
+>det(M)
+2
+>
+% 2. Invers Matriks (inv)
+%% Pengertian: Matriks kebalikan yang jika dikalikan dengan matriks
+% asalnya akan menghasilkan matriks Identitas (I).
+%% Sintaks: inv(nama_matriks)
+>inv(M)
+            4          -1.5 
+           -1           0.5 
+>
+% ** VISUALISASI SOLUSI ALJABAR (GRAFIK 2D)
+>
+% Grafik sangat membantu untuk memvalidasi secara visual ke mana arah
+% akar atau penyelesaian aljabar Anda.
+% 
+% Contoh Kasus: Kita ingin memplot grafik fungsi kuadrat f(x) = x^2 - 4x
+% + 3). Kita tahu dari hasil aljabar faktorisasi bawah akarnya adalah (x
+% = 1) dan (x = 3). Mari kita buktikan lewat grafik.
+>plot2d("x^2 - 4*x + 3", -1, 5):
+ %image% pertemuan 2 fix-007.png
+>

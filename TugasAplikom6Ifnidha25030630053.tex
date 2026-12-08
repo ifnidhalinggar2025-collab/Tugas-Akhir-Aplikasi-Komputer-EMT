@@ -1,0 +1,532 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{eumat}
+
+\begin{document}
+\begin{eulernotebook}
+\begin{eulercomment}
+==========================================\\
+Nama : Ifnidha Linggar Aulia\\
+NIM  : 25030630053\\
+==========================================
+
+\begin{eulercomment}
+\eulerheading{Visualisasi dan Perhitungan Geometri Menggunakan EMT}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{Sistem Koordinat dalam Geometri}
+\begin{eulercomment}
+Dalam EMT, objek geometri dua dimensi digambarkan menggunakan bidang
+koordinat Kartesius.
+
+Setiap titik dinyatakan dalam bentuk: P=(x,y)\\
+Keterangan:\\
+- x adalah koordinat horizontal.
+
+
+- y adalah koordinat vertikal.\\
+Contoh:
+
+A=(1,0)
+
+B=(0,1)
+
+C=(2,2)
+
+Ketiga titik tersebut dapat digunakan untuk membentuk sebuah segitiga.
+\end{eulercomment}
+\begin{eulerprompt}
+>load geometry
+\end{eulerprompt}
+\begin{euleroutput}
+  Numerical and symbolic geometry.
+\end{euleroutput}
+\begin{eulerprompt}
+>A=[1,0];
+>B=[0,1];
+>C=[2,2];
+>setPlotRange(-1,3,-1,3);
+>plotPoint(A,"A");
+>plotPoint(B,"B");
+>plotPoint(C,"C"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom6Ifnidha25030630053-001.png}
+\eulersubheading{Fungsi-Fungsi Geometri dalam EMT}
+\begin{eulercomment}
+A. Mengatur Bidang Koordinat
+
+Perintah setPlotRange() digunakan untuk menentukan batas bidang
+koordinat tempat objek geometri akan digambar.\\
+Bentuk perintah:
+\end{eulercomment}
+\begin{eulerprompt}
+>setPlotRange(xmin,xmax,ymin,ymax)
+>//contoh
+>load geometry
+\end{eulerprompt}
+\begin{euleroutput}
+  Numerical and symbolic geometry.
+\end{euleroutput}
+\begin{eulerprompt}
+>setPlotRange(-5,5,-5,5):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom6Ifnidha25030630053-002.png}
+\begin{eulerprompt}
+>//atau
+>setPlotRange(5):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom6Ifnidha25030630053-003.png}
+\begin{eulercomment}
+B. Menggambar Titik
+
+Perintah plotPoint() digunakan untuk menggambar titik pada bidang
+koordinat.\\
+Bentuk umum:
+\end{eulercomment}
+\begin{eulerprompt}
+>plotPoint(P,"nama titik")
+>//contoh
+>load geometry
+\end{eulerprompt}
+\begin{euleroutput}
+  Numerical and symbolic geometry.
+\end{euleroutput}
+\begin{eulerprompt}
+>setPlotRange(-2,5,-2,5);
+>A=[1,2];
+>B=[3,4];
+>plotPoint(A,"A");
+>plotPoint(B,"B"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom6Ifnidha25030630053-004.png}
+\begin{eulerprompt}
+>//Hasilnya adalah dua titik, yaitu A(1,2) dan B(3,4).
+\end{eulerprompt}
+\begin{eulercomment}
+C. Menggambar Ruas Garis\\
+Perintah plotSegment() digunakan untuk menggambar ruas garis yang
+menghubungkan dua titik.
+
+Bentuk umum:
+\end{eulercomment}
+\begin{eulerprompt}
+>plotSegment(A,B,"AB")
+>//contoh
+>load geometry
+\end{eulerprompt}
+\begin{euleroutput}
+  Numerical and symbolic geometry.
+\end{euleroutput}
+\begin{eulerprompt}
+>setPlotRange(-1,5,-1,5);
+>A=[1,1];
+>B=[4,3];
+>plotPoint(A,"A");
+>plotPoint(B,"B");
+>plotSegment(A,B,"AB"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom6Ifnidha25030630053-005.png}
+\begin{eulerprompt}
+>//Hasilnya adalah ruas garis AB yang menghubungkan titik A dan B.
+\end{eulerprompt}
+\begin{eulercomment}
+D. Menggambar Garis\\
+Perintah plotLine() digunakan untuk menggambar garis pada bidang
+koordinat.\\
+Contoh:
+\end{eulercomment}
+\begin{eulerprompt}
+>load geometry
+\end{eulerprompt}
+\begin{euleroutput}
+  Numerical and symbolic geometry.
+\end{euleroutput}
+\begin{eulerprompt}
+>setPlotRange(-5,5,-5,5);
+>g=lineThrough([0,1],[2,3]);
+>plotLine(g,"g"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom6Ifnidha25030630053-006.png}
+\begin{eulerprompt}
+>//Garis yang dihasilkan melalui titik (0,1) dan (2,3).
+\end{eulerprompt}
+\begin{eulercomment}
+E. Menggambar Lingkaran\\
+Perintah plotCircle() digunakan untuk menggambar lingkaran.
+
+Lingkaran dapat dibentuk menggunakan titik pusat dan jari-jari.\\
+Contoh:
+
+Diketahui lingkaran memiliki pusat:\\
+=(2,2)\\
+dan jari-jari:\\
+r=3
+
+Persamaan lingkarannya:\\
+x-2)\textasciicircum{}2+(y-2)\textasciicircum{}2=9
+\end{eulercomment}
+\begin{eulerprompt}
+>load geometry
+\end{eulerprompt}
+\begin{euleroutput}
+  Numerical and symbolic geometry.
+\end{euleroutput}
+\begin{eulerprompt}
+>A=[2,2];
+>r=3;
+>c=circleWithCenter(A,r);
+>setPlotRange(-2,6,-2,6);
+>plotPoint(A,"A");
+>plotCircle(c,"Lingkaran"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom6Ifnidha25030630053-007.png}
+\begin{eulerprompt}
+>//Hasilnya adalah lingkaran yang memiliki pusat A(2,2) dan jari-jari 3.
+\end{eulerprompt}
+\eulersubheading{Perhitungan Geometri Analitik}
+\begin{eulercomment}
+Geometri analitik merupakan bagian geometri yang menggunakan sistem
+koordinat dan persamaan matematika untuk menentukan sifat serta
+hubungan antarobjek geometri.
+
+\end{eulercomment}
+\eulersubheading{Menghitung Jarak Dua Titik}
+\begin{eulercomment}
+Jarak antara dua titik dapat dihitung menggunakan rumus jarak pada
+bidang Kartesius.\\
+Contoh:
+\end{eulercomment}
+\begin{eulerprompt}
+>load geometry
+\end{eulerprompt}
+\begin{euleroutput}
+  Numerical and symbolic geometry.
+\end{euleroutput}
+\begin{eulerprompt}
+>A=[1,2];
+>B=[4,6];
+>distance(A,B)
+\end{eulerprompt}
+\begin{euleroutput}
+  5
+\end{euleroutput}
+\begin{eulerprompt}
+>setPlotRange(0,6,0,8);
+>plotPoint(A,"A");
+>plotPoint(B,"B");
+>plotSegment(A,B,"AB"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom6Ifnidha25030630053-008.png}
+\begin{eulerprompt}
+>//Dengan kode tersebut, EMT akan menampilkan dua titik dan ruas garis yang menghubungkannya.
+\end{eulerprompt}
+\eulersubheading{Menghitung Kuadrat Jarak Dua Titik}
+\begin{eulercomment}
+Selain jarak, EMT juga dapat menghitung kuadrat jarak antara dua titik
+menggunakan distanceSquared() atau quadrance().\\
+Contoh:
+\end{eulercomment}
+\begin{eulerprompt}
+>load geometry
+\end{eulerprompt}
+\begin{euleroutput}
+  Numerical and symbolic geometry.
+\end{euleroutput}
+\begin{eulerprompt}
+>A=[1,2]; B=[4,6];
+>distanceSquared(A,B)
+\end{eulerprompt}
+\begin{euleroutput}
+  25
+\end{euleroutput}
+\begin{eulerprompt}
+>quadrance(A,B)
+\end{eulerprompt}
+\begin{euleroutput}
+  25
+\end{euleroutput}
+\begin{eulerprompt}
+>//Hasil keduanya adalah 25.
+\end{eulerprompt}
+\eulersubheading{Menghitung Sudut Segitiga}
+\begin{eulercomment}
+Sudut merupakan daerah yang terbentuk dari dua garis atau ruas garis
+yang bertemu pada satu titik.
+
+Dalam EMT, besar sudut dapat dihitung menggunakan perintah:
+\end{eulercomment}
+\begin{eulerprompt}
+>computeAngle(A,B,C)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.179853499792
+\end{euleroutput}
+\begin{eulerprompt}
+>//Perintah tersebut digunakan untuk menghitung sudut ABC, yaitu sudut dengan titik sudut berada di B.
+>//Contoh
+>load geometry
+\end{eulerprompt}
+\begin{euleroutput}
+  Numerical and symbolic geometry.
+\end{euleroutput}
+\begin{eulerprompt}
+>A=[1,0];
+>B=[0,0];
+>C=[0,1];
+>computeAngle(A,B,C)
+\end{eulerprompt}
+\begin{euleroutput}
+  1.57079632679
+\end{euleroutput}
+\begin{eulerprompt}
+>degprint(computeAngle(A,B,C))
+\end{eulerprompt}
+\begin{euleroutput}
+  90°
+\end{euleroutput}
+\begin{eulerprompt}
+>setPlotRange(-1,2,-1,2);
+>plotPoint(A,"A");
+>plotPoint(B,"B");
+>plotPoint(C,"C");
+>plotSegment(A,B);
+>plotSegment(B,C):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom6Ifnidha25030630053-009.png}
+\eulersubheading{Menghitung Luas Segitiga}
+\begin{eulercomment}
+Contoh:
+\end{eulercomment}
+\begin{eulerprompt}
+>load geometry
+\end{eulerprompt}
+\begin{euleroutput}
+  Numerical and symbolic geometry.
+\end{euleroutput}
+\begin{eulerprompt}
+>A=[1,0];
+>B=[0,1];
+>C=[2,2];
+>areaTriangle(A,B,C)
+\end{eulerprompt}
+\begin{euleroutput}
+  1.5
+\end{euleroutput}
+\begin{eulerprompt}
+>setPlotRange(-0.5,2.5,-0.5,2.5);
+>plotPoint(A,"A");
+>plotPoint(B,"B");
+>plotPoint(C,"C");
+>plotSegment(A,B,"c");
+>plotSegment(B,C,"a");
+>plotSegment(A,C,"b");
+>aspect(1):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom6Ifnidha25030630053-010.png}
+\begin{eulerprompt}
+>//Visualisasi tersebut menunjukkan segitiga ABC yang dibentuk dari tiga titik koordinat. Luas segitiga dapat dihitung langsung melalui fungsi areaTriangle().
+\end{eulerprompt}
+\eulersubheading{Menentukan Garis Melalui Dua Titik}
+\begin{eulercomment}
+Persamaan garis yang melalui dua titik dapat ditentukan menggunakan
+fungsi lineThrough().\\
+Contoh:
+\end{eulercomment}
+\begin{eulerprompt}
+>load geometry
+\end{eulerprompt}
+\begin{euleroutput}
+  Numerical and symbolic geometry.
+\end{euleroutput}
+\begin{eulerprompt}
+>A=[1,2];
+>B=[3,4];
+>
+g=lineThrough(A,B);
+>g
+\end{eulerprompt}
+\begin{euleroutput}
+  [-2,  2,  2]
+\end{euleroutput}
+\begin{eulerprompt}
+>setPlotRange(-2,5,-2,5);
+>plotPoint(A,"A");
+>plotPoint(B,"B");
+>plotLine(g,"g"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom6Ifnidha25030630053-011.png}
+\eulersubheading{Menentukan Garis Tegak Lurus}
+\begin{eulercomment}
+Dua garis dikatakan tegak lurus apabila keduanya berpotongan dan
+membentuk sudut 90°.\\
+Dalam EMT, garis tegak lurus melalui suatu titik dapat ditentukan
+menggunakan fungsi perpendicular().\\
+Contoh:
+\end{eulercomment}
+\begin{eulerprompt}
+>load geometry
+\end{eulerprompt}
+\begin{euleroutput}
+  Numerical and symbolic geometry.
+\end{euleroutput}
+\begin{eulerprompt}
+>A=[1,2];
+>B=[0,1];
+>C=[2,3];
+>g=lineThrough(B,C);
+>h=perpendicular(A,g);
+>g,h
+\end{eulerprompt}
+\begin{euleroutput}
+  [-2,  2,  2]
+\end{euleroutput}
+\begin{eulerprompt}
+>setPlotRange(-2,5,-2,5);
+>plotPoint(A,"A");
+>plotPoint(B,"B");
+>plotPoint(C,"C");
+>plotLine(g,"g");
+>plotLine(h,"h"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom6Ifnidha25030630053-012.png}
+\begin{eulerprompt}
+>//Hasilnya adalah dua garis yang saling tegak lurus, dengan garis h melalui titik A.
+\end{eulerprompt}
+\eulersubheading{Menentukan Garis Sejajar}
+\begin{eulercomment}
+Dua garis dikatakan sejajar apabila kedua garis memiliki gradien yang
+sama dan tidak berpotongan. \\
+Dalam EMT, garis sejajar dapat ditentukan menggunakan perintah
+parallel().\\
+Contoh:
+\end{eulercomment}
+\begin{eulerprompt}
+>load geometry
+\end{eulerprompt}
+\begin{euleroutput}
+  Numerical and symbolic geometry.
+\end{euleroutput}
+\begin{eulerprompt}
+>A=[1,2];
+>g=[2,-1,-1];
+>h=parallel(A,g);
+>g,h
+\end{eulerprompt}
+\begin{euleroutput}
+  [2,  -1,  -1]
+\end{euleroutput}
+\begin{eulerprompt}
+>setPlotRange(-2,5,-2,5);
+>plotPoint(A,"A");
+>plotLine(g,"g");
+>plotLine(h,"h"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom6Ifnidha25030630053-013.png}
+\eulersubheading{Lingkaran Dalam dan Lingkaran Luar Segitiga Lingkaran merupakan}
+\begin{eulercomment}
+kumpulan titik pada bidang yang memiliki jarak sama terhadap suatu
+titik tertentu yang disebut pusat lingkaran.
+
+Dalam geometri segitiga terdapat dua jenis lingkaran yang penting,
+yaitu lingkaran luar dan lingkaran dalam.
+
+\end{eulercomment}
+\eulersubheading{Lingkaran Luar Segitiga Lingkaran luar segitiga adalah lingkaran}
+\begin{eulercomment}
+yang melalui ketiga titik sudut segitiga.\\
+Pusat lingkaran luar disebut circumcenter, yaitu titik potong
+garis-garis sumbu sisi segitiga.\\
+Contoh:
+\end{eulercomment}
+\begin{eulerprompt}
+>load geometry
+\end{eulerprompt}
+\begin{euleroutput}
+  Numerical and symbolic geometry.
+\end{euleroutput}
+\begin{eulerprompt}
+>A=[1,0];
+>B=[0,1];
+>C=[2,2];
+>c=circleThrough(A,B,C);
+>O=getCircleCenter(c);
+>R=getCircleRadius(c);
+>O,R
+\end{eulerprompt}
+\begin{euleroutput}
+  [1.16667,  1.16667]
+\end{euleroutput}
+\begin{eulerprompt}
+>setPlotRange(-1,3,-1,3);
+>plotPoint(A,"A");
+>plotPoint(B,"B");
+>plotPoint(C,"C");
+>plotSegment(A,B);
+>plotSegment(B,C);
+>plotSegment(A,C);
+>plotPoint(O,"O");
+>plotCircle(c,"Lingkaran luar segitiga ABC"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom6Ifnidha25030630053-014.png}
+\begin{eulerprompt}
+>//Lingkaran yang terbentuk melewati ketiga titik sudut segitiga ABC. Titik O merupakan pusat lingkaran luar.
+\end{eulerprompt}
+\eulersubheading{Lingkaran Dalam Segitiga}
+\begin{eulercomment}
+Lingkaran dalam segitiga adalah lingkaran yang berada di dalam
+segitiga dan menyinggung ketiga sisi segitiga.\\
+Pusat lingkaran dalam disebut incenter, yaitu titik potong ketiga
+garis bagi sudut segitiga.\\
+Contoh:
+\end{eulercomment}
+\begin{eulerprompt}
+>//Menentukan garis bagi sudut
+>l=angleBisector(A,C,B);
+>g=angleBisector(C,A,B);
+>//Menentukan titik pusat lingkaran dalam
+>P=lineIntersection(l,g);
+>P
+\end{eulerprompt}
+\begin{euleroutput}
+  [0.86038,  0.86038]
+\end{euleroutput}
+\begin{eulerprompt}
+>//Menentukan jari-jari lingkaran dalam
+>r=norm(P-projectToLine(P,lineThrough(A,B)))
+\end{eulerprompt}
+\begin{euleroutput}
+  0.509653732104
+\end{euleroutput}
+\begin{eulerprompt}
+>//Membentuk lingkaran dalam
+>c1=circleWithCenter(P,r);
+>load geometry
+\end{eulerprompt}
+\begin{euleroutput}
+  Numerical and symbolic geometry.
+\end{euleroutput}
+\begin{eulerprompt}
+>A=[1,0];
+>B=[0,1];
+>C=[2,2];
+>setPlotRange(-0.5,2.5,-0.5,2.5);
+>plotPoint(A,"A");
+>plotPoint(B,"B");
+>plotPoint(C,"C");
+>plotSegment(A,B);
+>plotSegment(B,C);
+>plotSegment(A,C);
+>l=angleBisector(A,C,B);
+>g=angleBisector(C,A,B);
+>P=lineIntersection(l,g);
+>r=norm(P-projectToLine(P,lineThrough(A,B)));
+>
+color(5);
+>plotLine(l);
+>plotLine(g);
+>color(1);
+>plotPoint(P,"P");
+>plotCircle(circleWithCenter(P,r),"Lingkaran dalam segitiga ABC"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom6Ifnidha25030630053-015.png}
+\end{eulernotebook}
+\end{document}

@@ -1,0 +1,542 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{eumat}
+
+\begin{document}
+\begin{eulernotebook}
+\begin{eulercomment}
+==========================================\\
+Nama : Ifnidha Linggar Aulia\\
+NIM  : 25030630053\\
+==========================================
+
+\begin{eulercomment}
+\eulerheading{Penerapan EMT untuk Penyelesaian Simbolik}
+\begin{eulercomment}
+Euler Math Toolbox (EMT) adalah perangkat lunak matematika bebas dan
+terbuka (open-source) yang menggabungkan mesin komputasi numerik
+dengan sistem aljabar simbolik Maxima. Kombinasi ini memungkinkan EMT
+menyelesaikan berbagai bentuk perhitungan aljabar, mulai dari
+manipulasi variabel, penyelesaian persamaan, hingga aljabar linear
+lanjutan.
+
+\end{eulercomment}
+\eulersubheading{1. Pengenalan Komputasi Simbolik pada EMT}
+\begin{eulercomment}
+Dalam komputasi matematika, terdapat perbedaan mendasar antara
+komputasi numerik (menghasilkan angka desimal) dan komputasi
+simbolik(mempertahankan variabel, variabel bebas, dan pecahan eksak).
+
+- Simbol Maxima (\&): Untuk menjalankan perintah aljabar simbolik
+secara singkat di EMT, sintaks diawali dengan karakter ampersand (\&).
+
+- Operator Penugasan Simbolik (:=): Digunakan untuk mengoperasikan
+fungsi atau variabel secara simbolik tanpa mengevaluasi nilainya
+menjadi desimal.
+\end{eulercomment}
+\begin{eulerprompt}
+>// Mendefinsikan fungsi aljabar simbolik
+>function f(x) := x^3 - 3*x^2 + 4*x - 12
+>&f(x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                   f(x)
+  
+\end{euleroutput}
+\eulersubheading{2. Manipulasi dan Penyederhanaan Ekspresi Aljabar}
+\begin{eulercomment}
+Manipulasi aljabar mencakup perluasan suku (expand), pemfaktoran
+(factor), penyederhanaan bentuk pecahan (ratsimp), dan pemisahan
+pecahan parsial (partfrac).
+
+A. Penguraian (Expansion)\\
+Mengalikan bentuk faktor aljabar menjadi polinomial terpapar panjang.
+
+\end{eulercomment}
+\begin{eulerprompt}
+>// Menguraikan bentuk perkalian (x+2)^4
+>&expand((x + 2)^4)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                       4      3       2
+                      x  + 8 x  + 24 x  + 32 x + 16
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>// Menguraikan bentuk perkalian beberapa suku
+>&expand((a + b)*(c - d)^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                 2      2                          2      2
+              b d  + a d  - 2 b c d - 2 a c d + b c  + a c
+  
+\end{euleroutput}
+\begin{eulercomment}
+B. Pemfaktoran (Factorization)\\
+Mengubah bentuk ekspresi polinomial menjadi perkalian faktor-faktor
+prima atau liniernya.
+
+\end{eulercomment}
+\begin{eulerprompt}
+>// Memfaktorkan persamaan polinomial derajat tinggi
+>&factor(x^4 - 16)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                           2
+                         (x - 2) (x + 2) (x  + 4)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>// Memfaktorkan polinomial dengan dua variabel
+>&factor(x^3*y - x*y^3)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                          - x y (y - x) (y + x)
+  
+\end{euleroutput}
+\begin{eulercomment}
+C. Penyederhanaan Pecahan Aljabar (Rational Simplification)\\
+Menyamakan penyebut dan menyederhanakan ekspresi pecahan aljabar.
+\end{eulercomment}
+\begin{eulerprompt}
+>// Menyederhanakan penjumlahan pecahan aljabar
+>&ratsimp(1/(x + 1) + 2/(x + 2))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 3 x + 4
+                               ------------
+                                2
+                               x  + 3 x + 2
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>// Menyederhanakan pembagian ekspresi kompleks
+>&ratsimp((x^2 - 9)/(x^2 + 6*x + 9))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  x - 3
+                                  -----
+                                  x + 3
+  
+\end{euleroutput}
+\begin{eulercomment}
+D. Pecahan Parsial (Partial Fractions)\\
+Pemisahan pecahan rasional kompleks menjadi suku-suku pecahan yang
+lebih sederhana.
+\end{eulercomment}
+\begin{eulerprompt}
+>// Menguraikan pecahan rasional menjadi pecahan parsial
+>&partfrac((3*x + 5)/(x^2 + 3*x + 2), x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                1       2
+                              ----- + -----
+                              x + 2   x + 1
+  
+\end{euleroutput}
+\eulersubheading{3. Substitusi Variabel dan Evaluasi}
+\begin{eulercomment}
+Substitusi digunakan untuk mengganti suatu variabel atau sub-ekspresi
+dengan nilai angka maupun simbol lain.
+\end{eulercomment}
+\begin{eulerprompt}
+>// Mengganti variabel x dengan nilai 3 pada ekspresi
+>&ratsubst(3, x, 2*x^3 - 5*x + 7)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    46
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>// Mengganti variabel x dengan ekspresi (y + 1)
+>&ratsubst(y + 1, x, x^2 + 4*x + 4)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                2
+                               y  + 6 y + 9
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&expand(%)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                2
+                               y  + 6 y + 9
+  
+\end{euleroutput}
+\eulersubheading{4. Penyelesaian Persamaan dan Pertidaksamaan}
+\begin{eulercomment}
+EMT dapat menyelesaikan persamaan aljabar linear, kuadrat, polinomial
+derajat tinggi, hingga pertidaksamaan secara eksak.
+
+A. Persamaan Linear dan Kuadrat
+\end{eulercomment}
+\begin{eulerprompt}
+>// Persamaan linear sederhana
+>&solve(5*x - 15 = 0, x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 3]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>// Persamaan kuadrat (menghasilkan bentuk akar eksak)
+>&solve(2*x^2 - 8*x + 3 = 0, x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                        4 - sqrt(10)      sqrt(10) + 4
+                   [x = ------------, x = ------------]
+                             2                 2
+  
+\end{euleroutput}
+\begin{eulercomment}
+B. Persamaan Polinomial Derajat Tinggi
+\end{eulercomment}
+\begin{eulerprompt}
+>// Mencari seluruh akar (termasuk akar kompleks jika ada)
+>&solve(x^3 - 6*x^2 + 11*x - 6 = 0, x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                          [x = 1, x = 2, x = 3]
+  
+\end{euleroutput}
+\begin{eulercomment}
+C. Persamaan Parameter (Simbolik Utuh)
+\end{eulercomment}
+\begin{eulerprompt}
+>// Menyelesaikan persamaan kuadrat umum ax^2 + bx + c = 0
+>&solve(a*x^2 + b*x + c = 0, x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                       2                         2
+               - sqrt(b  - 4 a c) - b      sqrt(b  - 4 a c) - b
+          [x = ----------------------, x = --------------------]
+                        2 a                        2 a
+  
+\end{euleroutput}
+\eulersubheading{5. Sistem Persamaan Aljabar (SPL & Non-Linear)}
+\begin{eulercomment}
+Untuk menyelesaikan sistem persamaan yang terdiri dari beberapa
+variabel, gunakan tanda kurung siku [...] untuk mengelompokkan
+persamaan dan variabel.
+
+A. Sistem Persamaan Linear (SPL)\\
+Menyelesaikan sistem persamaan 3 variabel:
+\end{eulercomment}
+\begin{eulerprompt}
+>&matrix([x + y + z = 6], [2*x - y + z = 3], [3*x + 2*y - z = 4])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                         [    z + y + x = 6    ]
+                         [                     ]
+                         [   z - y + 2 x = 3   ]
+                         [                     ]
+                         [ - z + 2 y + 3 x = 4 ]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&solve([x + y + z = 6, 2*x - y + z = 3, 3*x + 2*y - z = 4], [x, y, z])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                         [[x = 1, y = 2, z = 3]]
+  
+\end{euleroutput}
+\begin{eulercomment}
+B. Sistem Persamaan Non-Linear
+\end{eulercomment}
+\begin{eulerprompt}
+>// Sistem persamaan lingkaran dan garis
+>&solve([x^2 + y^2 = 25, x - y = 1], [x, y])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                   [[x = 4, y = 3], [x = - 3, y = - 4]]
+  
+\end{euleroutput}
+\eulersubheading{6. Aljabar Linear Simbolik (Matriks dan Vektor)}
+\begin{eulercomment}
+Selain operasi numerik, operasi matriks pada EMT dapat dilakukan
+secara simbolik menggunakan elemen aljabar.
+
+A. Definisi Matriks Simbolik
+\end{eulercomment}
+\begin{eulerprompt}
+>// Mendefinisikan matriks 2x2 dengan variabel
+>&A : [a, b; c, d]
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [ a  b ]
+                                 [      ]
+                                 [ c  d ]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&B : [x, y; z, w]
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [ x  y ]
+                                 [      ]
+                                 [ z  w ]
+  
+\end{euleroutput}
+\begin{eulercomment}
+B. Operasi Dasar Matriks
+\end{eulercomment}
+\begin{eulerprompt}
+>// Perkalian matriks simbolik (menggunakan titik '.')
+>&A . B
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                         [ b z + a x  a y + b w ]
+                         [                      ]
+                         [ d z + c x  c y + d w ]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>// Penjumlahan matriks
+>&A + B
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [ x + a  y + b ]
+                             [              ]
+                             [ z + c  w + d ]
+  
+\end{euleroutput}
+\begin{eulercomment}
+C. Determinan, Invers, dan Transpose
+\end{eulercomment}
+\begin{eulerprompt}
+>// Transpose matriks
+>&transpose(A)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [ a  c ]
+                                 [      ]
+                                 [ b  d ]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>// Determinan matriks A
+>&determinant(A)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                a d - b c
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>// Invers matriks A
+>&invert(A)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                       [      d             b     ]
+                       [  ---------   - --------- ]
+                       [  a d - b c     a d - b c ]
+                       [                          ]
+                       [       c           a      ]
+                       [ - ---------   ---------  ]
+                       [   a d - b c   a d - b c  ]
+  
+\end{euleroutput}
+\eulersubheading{7. Deret dan Sumasi Aljabar}
+\begin{eulercomment}
+EMT mampu menghitung penjumlahan suku aljabar (summation) secara
+simbolik.
+\end{eulercomment}
+\begin{eulerprompt}
+>// Menghitung jumlah deret aritmatika: 1 + 2 + ... + n
+>&sum(k, k, 1, n)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  n
+                                 ====
+                                 \(\backslash\)
+                                  >    k
+                                 /
+                                 ====
+                                 k = 1
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&simpsum: true
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                   true
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&sum(k, k, 1, n)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                   2
+                                  n  + n
+                                  ------
+                                    2
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>// Menghitung jumlah kuadrat: 1^2 + 2^2 + ... + n^2
+>&sum(k^2, k, 1, n)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                3      2
+                             2 n  + 3 n  + n
+                             ---------------
+                                    6
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&expand(%)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                3    2
+                               n    n    n
+                               -- + -- + -
+                               3    2    6
+  
+\end{euleroutput}
+\eulersubheading{8. Ringkasan Perintah Penting Aljabar di EMT}
+\begin{eulercomment}
+1. Menguraikan bentuk perkalian aljabar\\
+Perintah EMT: \&expand(...)\\
+Contoh Output:
+\end{eulercomment}
+\begin{eulerprompt}
+>&expand((x+1)^3)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                            3      2
+                           x  + 3 x  + 3 x + 1
+  
+\end{euleroutput}
+\begin{eulercomment}
+2. Memfaktorkan bentuk polinomial\\
+Perintah EMT: \&factor(...)\\
+Contoh Output:
+\end{eulercomment}
+\begin{eulerprompt}
+>&factor(x^2-9)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 3) (x + 3)
+  
+\end{euleroutput}
+\begin{eulercomment}
+3. Menyederhanakan bentuk pecahan rasional\\
+Perintah EMT: \&ratsimp(...)\\
+Contoh Output:
+\end{eulercomment}
+\begin{eulerprompt}
+>&ratsimp(1/x + 1/y)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  y + x
+                                  -----
+                                   x y
+  
+\end{euleroutput}
+\begin{eulercomment}
+4. Menguraikan pecahan menjadi pecahan parsial\\
+Perintah EMT: \&partfrac(...)\\
+Contoh Output: 
+\end{eulercomment}
+\begin{eulerprompt}
+>&partfrac(1/(x^2-1), x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              1           1
+                          --------- - ---------
+                          2 (x - 1)   2 (x + 1)
+  
+\end{euleroutput}
+\begin{eulercomment}
+5. Mengganti variabel dengan nilai/ekspresi\\
+Perintah EMT: \&ratsubst(...)\\
+Contoh Output: 
+\end{eulercomment}
+\begin{eulerprompt}
+>&ratsubst(2, x, x^2+1)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    5
+  
+\end{euleroutput}
+\begin{eulercomment}
+6. Menyelesaikan persamaan / sistem persamaan\\
+Perintah EMT: \&solve(...)\\
+Contoh Output: 
+\end{eulercomment}
+\begin{eulerprompt}
+>&solve(x^2-4=0, x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [x = - 2, x = 2]
+  
+\end{euleroutput}
+\begin{eulercomment}
+7. Menghitung determinan matriks simbolik\\
+Perintah EMT: \&determinant(...)\\
+Contoh Output:
+\end{eulercomment}
+\begin{eulerprompt}
+>&determinant([a,b;c,d])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                a d - b c
+  
+\end{euleroutput}
+\begin{eulercomment}
+8. Menghitung invers matriks simbolik\\
+Perintah EMT: \&invert(...)\\
+Contoh Output: 
+\end{eulercomment}
+\begin{eulerprompt}
+>&invert([a,b;c,d])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                       [      d             b     ]
+                       [  ---------   - --------- ]
+                       [  a d - b c     a d - b c ]
+                       [                          ]
+                       [       c           a      ]
+                       [ - ---------   ---------  ]
+                       [   a d - b c   a d - b c  ]
+  
+\end{euleroutput}
+\end{eulernotebook}
+\end{document}

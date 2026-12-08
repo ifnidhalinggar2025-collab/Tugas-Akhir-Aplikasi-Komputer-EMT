@@ -1,0 +1,777 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{eumat}
+
+\begin{document}
+\begin{eulernotebook}
+\begin{eulercomment}
+==========================================\\
+Nama : Ifnidha Linggar Aulia\\
+NIM  : 25030630053\\
+==========================================
+
+\begin{eulercomment}
+\eulerheading{Kalkulus dengan Software Euler Math Toolbox (EMT)}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{Pengertian Kalkulus}
+\begin{eulercomment}
+Kalkulus merupakan cabang matematika yang mempelajari perubahan suatu
+fungsi dan akumulasi suatu besaran. Kalkulus memiliki dua konsep
+utama, yaitu diferensial (turunan) dan integral.
+
+Dalam pembelajaran kalkulus, terdapat beberapa materi yang dipelajari,
+antara lain:
+
+. Fungsi aljabar, trigonometri, eksponensial, dan logaritma.
+
+. Limit fungsi.
+
+. Turunan fungsi.
+
+. Integral tak tentu.
+
+. Integral tentu dan aplikasinya.
+
+. Barisan dan deret.
+
+\end{eulercomment}
+\eulersubheading{Mengenal Perintah Dasar EMT}
+\begin{eulercomment}
+1. Perintah "=" atau ":=" untuk memberikan nilai pada variabel.\\
+2. Perintah "\&=" untuk mendefinisikan fungsi simbolik.\\
+3. Perintah "\&\&=" untuk mendefinisikan fungsi simbolik murni.\\
+4. Perintah "function" untuk mendefinisikan fungsi.\\
+5. Perintah "sqrt(x)" untuk menghitung akar kuadrat.\\
+6. Perintah "sin(x)" untuk menghitung sinus.\\
+7. Perintah "cos(x)" untuk menghitung cosinus.\\
+8. Perintah "exp(x)" untuk menghitung eksponensial.\\
+9. Perintah "log(x)" untuk menghitung logaritma natural.\\
+10. Perintah "integate(f,x)" untuk menghitung integral.\\
+11. Perintah "limit(f,x,a)" untuk menghitung limit.\\
+12. Perintah "plot2d()" untuk menggambar grafik dua dimensi.\\
+13. Perintah "plot3d()" untuk menggambar grafik tiga dimensi.\\
+14. Perintah "sum()" untuk menghitung jumlah elemen atau deret.
+
+\end{eulercomment}
+\eulersubheading{Contoh}
+\begin{eulerprompt}
+>a:=5;
+>b:=3;
+>a^2+b^2
+\end{eulerprompt}
+\begin{euleroutput}
+  34
+\end{euleroutput}
+\eulersubheading{Fungsi}
+\begin{eulercomment}
+Fungsi adalah suatu aturan yang menghubungkan setiap anggota daerah
+asal (domain) dengan tepat satu anggota daerah kawan (kodomain).
+
+Dalam EMT, fungsi dapat didefinisikan dengan beberapa cara, yaitu:
+
+. nama\_fungsi := rumus untuk fungsi numerik.
+
+. nama\_fungsi \&= rumus untuk fungsi simbolik yang juga dapat dihitung
+secara numerik.
+
+. nama\_fungsi \&\&= rumus untuk fungsi simbolik murni.
+
+. Menggunakan program atau prosedur EMT.
+
+\end{eulercomment}
+\eulersubheading{Jenis-Jenis Fungsi}
+\begin{eulercomment}
+A. Fungsi Aljabar
+
+Fungsi aljabar merupakan fungsi yang dibentuk dari operasi aljabar,
+seperti penjumlahan, pengurangan, perkalian, pembagian, dan
+perpangkatan.\\
+Contoh:
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x) := 2*x^2+3*x-5
+>f(2), f(3), f(4)
+\end{eulerprompt}
+\begin{euleroutput}
+  9
+  22
+  39
+\end{euleroutput}
+\begin{eulercomment}
+B. Fungsi Trigonometri
+
+Fungsi trigonometri merupakan fungsi yang berkaitan dengan
+perbandingan sudut dalam segitiga atau lingkaran.
+
+Beberapa fungsi trigonometri dalam EMT:
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ sin(x) = sinus.
+\end{eulerttcomment}
+\begin{eulercomment}
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ cos(x) = cosinus.
+\end{eulerttcomment}
+\begin{eulercomment}
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ tan(x) = tangen.
+\end{eulerttcomment}
+\begin{eulercomment}
+Contoh:
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x) := sin(x)+cos(x)
+>f(0), f(pi/4), f(pi/2)
+\end{eulerprompt}
+\begin{euleroutput}
+  1
+  1.41421356237
+  1
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d("sin(x)+cos(x)",-2*pi,2*pi):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom5Ifnidha25030630053-001.png}
+\begin{eulercomment}
+C. Fungsi Eksponensial
+
+Fungsi eksponensial merupakan fungsi yang variabelnya berada pada
+bagian pangkat.\\
+Contoh:
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x) := exp(x)
+>f(0), f(1), f(2)
+\end{eulerprompt}
+\begin{euleroutput}
+  1
+  2.71828182846
+  7.38905609893
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d("exp(x)",-3,3):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom5Ifnidha25030630053-002.png}
+\begin{eulercomment}
+D. Fungsi Logaritma
+
+ungsi logaritma merupakan fungsi kebalikan dari fungsi eksponensial.\\
+Contoh:
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x) := log(x)
+>f(1), f(E), f(E^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  0
+  1
+  2
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d("log(x)",0.1,5):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom5Ifnidha25030630053-003.png}
+\eulersubheading{Komposisi Fungsi}
+\begin{eulercomment}
+Komposisi fungsi merupakan penggabungan dua fungsi atau lebih, yaitu
+memasukkan suatu fungsi ke dalam fungsi lainnya.\\
+Contoh:
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x) := 2*x^2+1
+>function g(x) := x+3
+>f(g(2)), g(f(2))
+\end{eulerprompt}
+\begin{euleroutput}
+  51
+  12
+\end{euleroutput}
+\eulersubheading{LIMIT FUNGSI}
+\begin{eulercomment}
+Limit merupakan nilai yang didekati oleh suatu fungsi ketika variabel
+bebas mendekati nilai tertentu.
+
+\end{eulercomment}
+\eulersubheading{Jenis-Jenis Limit}
+\begin{eulercomment}
+A. Limit Fungsi pada Suatu Titik\\
+Contoh:
+\end{eulercomment}
+\begin{eulerprompt}
+>$showev('limit((x^2-4)/(x-2),x,2))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\lim_{x\rightarrow 2}{\frac{x^2-4}{x-2}}=4
+\]
+\end{eulerformula}
+\begin{eulercomment}
+B. Limit Trigonometri
+
+Contoh:
+\end{eulercomment}
+\begin{eulerprompt}
+>$showev('limit(sin(x)/x,x,0))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\lim_{x\rightarrow 0}{\frac{\sin x}{x}}=1
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot2d("sin(x)/x",-pi,pi):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom5Ifnidha25030630053-006.png}
+\begin{eulercomment}
+C. Limit Tak Hingga
+
+imit tak hingga merupakan limit ketika variabel mendekati tak hingga
+positif atau negatif.\\
+Contoh:
+\end{eulercomment}
+\begin{eulerprompt}
+>$showev('limit((2*x+1)/(x+3),x,inf))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\lim_{x\rightarrow \infty }{\frac{2\,x+1}{x+3}}=2
+\]
+\end{eulerformula}
+\begin{eulercomment}
+D. Limit Kiri dan Limit Kanan
+
+Limit kiri merupakan nilai fungsi ketika x mendekati suatu titik dari
+sebelah kiri, sedangkan limit kanan merupakan nilai fungsi ketika x
+mendekati titik tersebut dari sebelah kanan.
+
+
+Dalam EMT, pilihan arah limit menggunakan:
+
+-minus untuk limit kiri.
+
+-plus untuk limit kanan.\\
+Contoh
+\end{eulercomment}
+\begin{eulerprompt}
+>$showev('limit(x^2+1,x,2,minus))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\lim_{x\uparrow 2}{x^2+1}=5
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('limit(x^2+1,x,2,plus))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\lim_{x\downarrow 2}{x^2+1}=5
+\]
+\end{eulerformula}
+\begin{eulercomment}
+E. Menggambar Grafik Limit
+
+Grafik dapat digunakan untuk mengamati perilaku fungsi ketika
+mendekati titik tertentu.
+
+Contoh:
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x) := (x^2-9)/(x-3)
+>plot2d("f(x)",0,6):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom5Ifnidha25030630053-010.png}
+\begin{eulerprompt}
+>$showev('limit((x^2-9)/(x-3),x,3))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\lim_{x\rightarrow 3}{\frac{x^2-9}{x-3}}=6
+\]
+\end{eulerformula}
+\eulersubheading{TURUNAN FUNGSI}
+\begin{eulercomment}
+Turunan merupakan konsep kalkulus yang digunakan untuk mengetahui
+tingkat perubahan suatu fungsi terhadap variabel bebasnya.
+
+
+Turunan dapat digunakan untuk:
+
+Menentukan kecepatan perubahan suatu besaran.
+
+Menentukan gradien garis singgung kurva.
+
+Menentukan nilai maksimum dan minimum fungsi.
+
+Menganalisis kenaikan dan penurunan suatu fungsi.
+
+Contoh:
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x) &= 3*x^3+2*x^2-5*x+7
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             3      2
+                          3 x  + 2 x  - 5 x + 7
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>$showev('diff(f(x),x))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{d}{d\,x}\,\left(3\,x^3+2\,x^2-5\,x+7\right)=9\,x^2+4\,x-5
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('limit(((x+h)^2-x^2)/h,h,0))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\lim_{h\rightarrow 0}{\frac{\left(x+h\right)^2-x^2}{h}}=2\,x
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>function f(x) &= sin(x)*cos(x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              cos(x) sin(x)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>$showev('diff(f(x),x))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{d}{d\,x}\,\left(\cos x\,\sin x\right)=\cos ^2x-\sin ^2x
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>function f(x) &= exp(2*x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    2 x
+                                   E
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>$showev('diff(f(x),x))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{d}{d\,x}\,e^{2\,x}=2\,e^{2\,x}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>function f(x) &= log(x)^5
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    5
+                                 log (x)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>$showev('diff(f(x),x))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{d}{d\,x}\,\log ^5x=\frac{5\,\log ^4x}{x}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>function f(x) &= x^2
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                     2
+                                    x
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>function df(x) &= diff(f(x),x)
+
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                   2 x
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d(["f(x)","df(x)"],-5,5,color=[blue,red]):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom5Ifnidha25030630053-017.png}
+\begin{eulerprompt}
+>function f(x) &= x^2-4*x+3
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                2
+                               x  - 4 x + 3
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>function df(x) &= diff(f(x),x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 2 x - 4
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>function d2f(x) &= diff(df(x),x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    2
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>$showev('solve(df(x)=0,x))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+{\it solve}\left(2\,x-4=0 , x\right)=\left[ x=2 \right] 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('f(2))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+f\left(2\right)=-1
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot2d(["f(x)","df(x)"],-1,5,color=[blue,red]):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom5Ifnidha25030630053-020.png}
+\eulersubheading{Integral Tak Tentu}
+\begin{eulercomment}
+Integral tak tentu adalah integral yang tidak memiliki batas bawah dan
+batas atas.
+
+Contoh:
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x) &= cos(2*x+5)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                               cos(2 x + 5)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>$showev('integrate(f(x),x))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\int {\cos \left(2\,x+5\right)}{\;dx}=\frac{\sin \left(2\,x+5
+ \right)}{2}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>function f(x) &= exp(3*x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    3 x
+                                   E
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>$showev('integrate(f(x),x))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\int {e^{3\,x}}{\;dx}=\frac{e^{3\,x}}{3}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>function f(x) &= 2*x+1
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 2 x + 1
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>$showev('integrate(f(x),x,1,3))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\int_{1}^{3}{2\,x+1\;dx}=10
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>function f(x) &= x^2
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                     2
+                                    x
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>$showev('integrate(f(x),x,0,2))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\int_{0}^{2}{x^2\;dx}=\frac{8}{3}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>x=0:0.05:2;
+>plot2d(x,f(x),>bar,>filled,fillcolor=orange,style="-"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom5Ifnidha25030630053-025.png}
+\begin{eulerprompt}
+>function f(x) &= exp(-x^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                      2
+                                   - x
+                                  E
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>x=0:0.1:pi-0.1;
+>plot2d(x,f(x+0.1),>bar);
+>plot2d("f(x)",0,pi,>add):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom5Ifnidha25030630053-026.png}
+\eulersubheading{APLIKASI INTEGRAL}
+\begin{eulercomment}
+Integral tentu tidak hanya digunakan untuk menghitung luas di bawah
+kurva, tetapi juga dapat diterapkan untuk menghitung luas daerah
+antara dua kurva, volume benda putar, dan panjang kurva.
+
+\end{eulercomment}
+\eulersubheading{Luas Daerah yang Dibatasi Dua Kurva}
+\begin{eulercomment}
+Contoh:
+\end{eulercomment}
+\begin{eulerprompt}
+>// Menentukan titik potong
+>$&solve(f(x)=g(x),x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ g\left(x\right)=e^ {- x^2 } \right] 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>// Menghitung selisih fungsi
+>function h(x) &= f(x)-g(x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                   2
+                                - x
+                               E     - g(x)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>// Menghitung luas daerah pertama
+>$showev('integrate(h(x),x,-1,0))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\int_{-1}^{0}{e^ {- x^2 }-g\left(x\right)\;dx}=\int_{-1}^{0}{e^ {- 
+ x^2 }-g\left(x\right)\;dx}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>// Menghitung luas daerah kedua
+>$showev('integrate(-h(x),x,0,1))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\int_{0}^{1}{g\left(x\right)-e^ {- x^2 }\;dx}=\int_{0}^{1}{g\left(x
+ \right)-e^ {- x^2 }\;dx}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>// Menghitung luas total
+>1/4+1/4
+\end{eulerprompt}
+\begin{euleroutput}
+  0.5
+\end{euleroutput}
+\begin{eulerprompt}
+>// Menggambar kedua kurva
+>plot2d(["x^3","x"],-1.5,1.5,-1.5,1.5):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom5Ifnidha25030630053-030.png}
+\begin{eulerprompt}
+>x=-1:0.01:0;
+>plot2d(x,f(x),>bar,>filled,style="-",fillcolor=orange,>grid);
+>plot2d("x",-1,0,>add):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom5Ifnidha25030630053-031.png}
+\begin{eulerprompt}
+>x=0:0.01:1;
+>plot2d(x,g(x),>bar,>filled,style="-",fillcolor=orange,>grid);
+>plot2d("x^3",0,1,>add):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom5Ifnidha25030630053-032.png}
+\eulersubheading{Volume Benda Putar}
+\begin{eulercomment}
+Volume benda putar merupakan volume yang terbentuk ketika suatu daerah
+di bawah kurva diputar mengelilingi suatu sumbu.
+
+
+Dalam dokumen, pembahasan menggunakan metode cakram dengan sumbu putar
+berupa sumbu-x.\\
+Contoh:
+\end{eulercomment}
+\begin{eulerprompt}
+>function m(x) &= x^2+1
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                   2
+                                  x  + 1
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>$showev('integrate(pi*(m(x))^2,x,0,2))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\pi\,\int_{0}^{2}{\left(x^2+1\right)^2\;dx}=\frac{206\,\pi}{15}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot2d("m(x)",0,2,0,6,>filled,style="/\(\backslash\)\(\backslash\)",grid=6):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom5Ifnidha25030630053-034.png}
+\begin{eulerprompt}
+>plot3d("m(x)",0,2,-1,1,>rotate,angle=6.3,>hue,>contour,color=redgreen,height=11):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom5Ifnidha25030630053-035.png}
+\eulersubheading{Panjang Kurva}
+\begin{eulercomment}
+Panjang kurva merupakan panjang lintasan suatu grafik fungsi pada
+interval tertentu.\\
+Contoh:
+\end{eulercomment}
+\begin{eulerprompt}
+>function d(x) &= x^2-x+1
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 2
+                                x  - x + 1
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>// Menentukan turunan pertama
+>function dd(x) &= diff(d(x),x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 2 x - 1
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>// Menentukan fungsi dalam integral
+>function q(x) &= dd(x)^2
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                         2
+                                (2 x - 1)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>// Menghitung panjang kurva
+>$showev('integrate(sqrt(1+q(x)),x,1,3))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\int_{1}^{3}{\sqrt{\left(2\,x-1\right)^2+1}\;dx}=\frac{
+ {\rm asinh}\; 5+5\,\sqrt{26}}{4}-\frac{{\rm asinh}\; 1+\sqrt{2}}{4}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot2d("d(x)",-1,4):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom5Ifnidha25030630053-037.png}
+\eulersubheading{BARISAN DAN DERET}
+\begin{eulercomment}
+Barisan merupakan susunan bilangan yang memiliki pola atau aturan
+tertentu.\\
+Contoh:
+\end{eulercomment}
+\begin{eulerprompt}
+>1:10
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  2,  3,  4,  5,  6,  7,  8,  9,  10]
+\end{euleroutput}
+\begin{eulerprompt}
+>1:2:20
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  3,  5,  7,  9,  11,  13,  15,  17,  19]
+\end{euleroutput}
+\eulersubheading{Deret}
+\begin{eulercomment}
+Deret merupakan penjumlahan suku-suku suatu barisan.\\
+Contoh:
+\end{eulercomment}
+\begin{eulerprompt}
+>sum(1:10)
+\end{eulerprompt}
+\begin{euleroutput}
+  55
+\end{euleroutput}
+\begin{eulerprompt}
+>sum(1:2:30)
+\end{eulerprompt}
+\begin{euleroutput}
+  225
+\end{euleroutput}
+\begin{eulerprompt}
+>&assume(abs(x)<1);
+>$showev('sum(2*(1/2)^k,k,0,inf))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\sum_{k=0}^{\infty }{2^{1-k}}=\sum_{k=0}^{\infty }{2^{1-k}}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>a=1:5;
+>// Jumlah seluruh elemen
+>sum(a)
+\end{eulerprompt}
+\begin{euleroutput}
+  15
+\end{euleroutput}
+\begin{eulerprompt}
+>// Jumlah kumulatif
+>cumsum(a)
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  3,  6,  10,  15]
+\end{euleroutput}
+\begin{eulerprompt}
+>// Selisih antar elemen
+>differences(a)
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  1,  1,  1]
+\end{euleroutput}
+\end{eulernotebook}
+\end{document}

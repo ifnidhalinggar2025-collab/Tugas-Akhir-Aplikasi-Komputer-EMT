@@ -1,0 +1,130 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{eumat}
+
+\begin{document}
+\begin{eulernotebook}
+\begin{eulercomment}
+==========================================\\
+Nama : Ifnidha Linggar Aulia\\
+NIM  : 25030630053\\
+==========================================
+
+\begin{eulercomment}
+\eulerheading{Menggambar Grafik 3D dengan Euler Math Toolbox (EMT)}
+\begin{eulercomment}
+Dalam Euler Math Toolbox (EMT), pembuatan grafik tiga dimensi
+dilakukan menggunakan fungsi utama plot3d(...). Perintah ini dapat
+memvisualisasikan berbagai objek matematis dalam ruang 3D, mulai dari
+permukaan fungsi eksplisit dua variabel, fungsi implisit tiga
+variabel, kurva ruang, permukaan parametrik, hingga plot dari data
+matriks.
+
+1. Jenis-Jenis Plot 3D
+
+- Fungsi Eksplisit Dua Variabel (\textdollar{}z = f(x,y)\textdollar{}): Digambar langsung
+dengan menuliskan ekspresi fungsinya dalam tanda kutip seperti
+plot3d("x\textasciicircum{}2+y\textasciicircum{}2"), menggunakan ekspresi simbolik Maxima (\&...), atau
+memanggil fungsi yang didefinisikan sendiri. Saat mendefinisikan
+fungsi sendiri, gunakan operator vektor berbasis titik (.*, ./, .\textasciicircum{})
+agar evaluasi matriks koordinat berjalan benar.
+
+- Fungsi Implisit (\textdollar{}F(x,y,z) = 0\textdollar{}): Digambar dengan menambahkan
+parameter implicit=1 (atau 2 hingga 4 untuk kehalusan lebih tinggi
+pada bentuk rumit) disertai penentuan batas sumbu atau radius kotak
+batas (r).
+
+- Kurva dan Permukaan Parametrik: Kurva ruang 3D \textdollar{}(x(t), y(t), z(t))\textdollar{}
+digambar sebagai garis kawat menggunakan parameter \textgreater{}wire. Sementara
+itu, permukaan parametrik \textdollar{}(x(u,v), y(u,v), z(u,v))\textdollar{} digambar dengan
+memetakan pasangan parameter \textdollar{}(u,v)\textdollar{} ke matriks X, Y, dan Z lalu
+memanggil plot3d(X,Y,Z).
+
+- Plot Data Matriks: Jika nilai \textdollar{}z\textdollar{} sudah tersimpan dalam matriks pada
+grid titik tertentu, permukaan dapat langsung digambar menggunakan
+plot3d(Z).
+
+2. Parameter Kustomisasi Tampilan
+
+- Batas Wilayah \& Kerapatan Grid: Mengatur domain koordinat melalui
+xmin, xmax, ymin, ymax, zmin, zmax, atau radius simetris r, serta
+mengatur kehalusan jaring dengan n.
+
+- Pewarnaan \& Kontur: Mengatur warna jaring (color), warna permukaan
+(fillcolor), gradasi warna ketinggian (\textgreater{}hue atau \textgreater{}spectral), serta
+garis ketinggian (\textgreater{}contour dan level).
+
+- Sudut Pandang \& Interaktivitas: Mengatur posisi kamera menggunakan
+angle, height, zoom, dan distance. Pengguna dapat memutar grafik
+secara interaktif dengan \textgreater{}user, menumpuk grafik baru dengan \textgreater{}add,
+menggabungkan beberapa permukaan dengan pemisah titik koma (;),
+menampilkan efek 3D kacamata merah-sian dengan \textgreater{}anaglyph, serta
+membuat render realistis menggunakan antarmuka POV-Ray (povstart,
+povsurface, povend)
+\end{eulercomment}
+\begin{eulerprompt}
+>// 1. GRAFIK FUNGSI EKSPLISIT DUA VARIABEL z = f(x,y)
+>// Menggambar paraboloida z = x^2 + y^2 dengan gradasi warna (>hue)
+
+>plot3d("x^2+y^2", xmin=-2, xmax=2, ymin=-2, ymax=2, n=40, >hue):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Ifnidha25030630053-001.png}
+\begin{eulerprompt}
+>// Menggunakan fungsi yang didefinisikan sendiri (wajib pakai operator titik .^ dan .*)
+>function f(x,y) := sin(x).*cos(y);
+>plot3d("f", r=pi, n=50, >spectral, >contour, level=-1:0.2:1):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Ifnidha25030630053-002.png}
+\begin{eulerprompt}
+>// Menggunakan ekspresi simbolik Maxima (&)
+>// fillcolor harus berupa vektor 2 warna: [warna_atas, warna_bawah]
+>plot3d(&diff(x*y^2 - x^3, x), r=2, fillcolor=[yellow, orange], color=blue):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Ifnidha25030630053-003.png}
+\begin{eulerprompt}
+>// 2. MENGGAMBAR LEBIH DARI SATU PERMUKAAN SEKALIGUS (Parameter >add)
+>// Menggambar paraboloida terlebih dahulu, lalu menumpuk bidang datar di atasnya
+>plot3d("x^2+y^2", r=2, color=red, angle=35°, height=25°);
+>plot3d("2-x-y", r=2, color=green, >add):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Ifnidha25030630053-004.png}
+\begin{eulerprompt}
+>// 3. GRAFIK FUNGSI IMPLISIT F(x,y,z) = 0
+>// Menggambar permukaan bola x^2 + y^2 + z^2 = 1
+>plot3d("x^2+y^2+z^2-1", r=1.5, implicit=2, color=cyan):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Ifnidha25030630053-005.png}
+\begin{eulerprompt}
+>// 4. KURVA PARAMETRIK RUANG 3D (x(t), y(t), z(t))
+>// Menggambar kurva heliks (spiral 3D) dengan parameter >wire
+>t = linspace(0, 6*pi, 200);
+>plot3d(cos(t), sin(t), t/4, >wire, color=red, linewidth=2):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Ifnidha25030630053-006.png}
+\begin{eulerprompt}
+>// 5. PERMUKAAN PARAMETRIK (x(u,v), y(u,v), z(u,v))
+>// Menggambar permukaan donat (Torus)
+>u = linspace(0, 2*pi, 50); v = linspace(0, 2*pi, 30)';
+>R = 3; r = 1;
+>X = (R + r*cos(v))*cos(u);
+>Y = (R + r*cos(v))*sin(u);
+>Z = r*sin(v)*ones(size(u));
+>plot3d(X, Y, Z, >hue, angle=40°, height=30°):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Ifnidha25030630053-007.png}
+\begin{eulerprompt}
+>// 6. PLOT DATA MATRIKS DAN GARIS KONTUR
+>// Membuat matriks nilai z pada grid titik dan menampilkannya
+>x = -2:0.1:2; y = x';
+>Z = exp(-(x^2 + y^2));
+>plot3d(Z, >hue, >contour):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Ifnidha25030630053-008.png}
+\begin{eulerprompt}
+>// 7. MENUMPUK GRAFIK (>add) DAN MODE INTERAKTIF (>user)
+>// Gunakan mouse/tombol panah untuk memutar grafik setelah dijalankan
+>plot3d("x^2 - y^2", r=2, fillcolor=[lightblue, blue]);
+>plot3d("0", r=2, fillcolor=[lightgray, gray], >add):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Ifnidha25030630053-009.png}
+\end{eulernotebook}
+\end{document}

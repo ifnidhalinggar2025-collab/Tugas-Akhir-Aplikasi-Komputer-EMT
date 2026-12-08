@@ -1,0 +1,196 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{eumat}
+
+\begin{document}
+\begin{eulernotebook}
+\begin{eulercomment}
+==========================================\\
+Nama : Ifnidha Linggar Aulia\\
+NIM : 25030630053\\
+==========================================
+
+\begin{eulercomment}
+\eulerheading{Pengenalan Software Matematika}
+\begin{eulercomment}
+Software matematika (perangkat lunak komputasi matematika) adalah
+program komputer yang dirancang khusus untuk memproses perhitungan
+angka, manipulasi ekspresi aljabar, analisis data statistik, pemodelan
+sistem dinamik, hingga visualisasi konsep matematika dalam bentuk
+grafik 2D dan 3D.
+
+\end{eulercomment}
+\eulersubheading{Manfaat Utama Penggunaan Software Matematika}
+\begin{eulercomment}
+1.Efisiensi Komputasi: Menyelesaikan perhitungan matriks berdimensi
+besar, kalkulus tingkat tinggi, atau estimasi numerik rumit dalam
+hitungan detik.
+
+2.Akurasi Tinggi: Mengurangi human error pada perhitungan aljabar
+berulang dan meminimalkan kesalahan pembulatan.
+
+3.Visualisasi Interaktif: Membantu memvisualisasikan bangun geometri
+3D, kurva fungsi implisit, dan medan vektor yang sulit digambar secara
+manual.
+
+4.Eksplorasi \& Eksperimen: Memfasilitasi simulasi model matematika,
+analisis perubahan parameter (what-if analysis), dan pengembangan
+algoritma baru.
+
+\end{eulercomment}
+\eulersubheading{Jenis-Jenis Software Matematika}
+\begin{eulercomment}
+Berdasarkan fungsi dan pendekatan komputasinya, software matematika
+dibagi menjadi beberapa kategori utama:
+
+1.Computer Algebra System (CAS)\\
+Berfokus pada komputasi simbolik (aljabar, turunan, integral, ekspansi
+bentuk rumus).
+
+Contoh Software: Maxima, Maple, Mathematica, wxMaxima.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulercomment}
+2.Komputasi Numerik \& Statistik\\
+Berfokus pada perhitungan matriks, manipulasi data numerik, simulasi,
+dan analisis data.
+
+Contoh Software: MATLAB, GNU Octave, R, Python (NumPy/SciPy).
+
+3.Dynamic Geometry Software (Geometri Dinamis)\\
+Berfokus pada visualisasi grafik, konstruksi geometri, dan hubungan
+antar-objek matematika secara interaktif.
+
+Contoh Software: GeoGebra, Cabri Geometry.
+
+4.Perangkat Lunak Hibrida(Numerik \& Simbolik)\\
+Perangkat lunak yang menggabungkan mesin numerik dan CAS dalam satu
+lingkungan kerja.
+
+Contoh Software: Euler Math Toolbox (EMT).
+
+\end{eulercomment}
+\eulersubheading{Mengenal Euler Math Toolbox (EMT)}
+\begin{eulercomment}
+Euler Math Toolbox (EMT) adalah software matematika bebas dan sumber
+terbuka (open-source) yang dikembangkan oleh Prof. René Grothmann. EMT
+sangat fleksibel karena menggabungkan dua kekuatan utama:
+
+1. Mesin Numerik Euler: Digunakan untuk komputasi numerik cepat,
+pemrosesan matriks, simulasi, dan pembuatan grafik 2D/3D.
+
+2.Mesin Simbolik Maxima: Terintegrasi langsung untuk menangani
+komputasi aljabar simbolik, pemfaktoran, limit, turunan, dan integral.
+
+\end{eulercomment}
+\eulersubheading{Fitur Utama dan Manfaat Software Matematika}
+\begin{eulercomment}
+1. Efisiensi Perhitungan: Menyelesaikan persamaan linier, non-linier,
+dan kalkulus kompleks dalam hitungan detik.
+
+2. Visualisasi Grafik: Menampilkan grafik fungsi 2 dimensi dan
+permukaan 3 dimensi secara presisi.
+
+3. Eksperimentasi \& Simulasi: Memungkinkan pemodelan fenomena fisika,
+teknik, maupun ekonomi berbasis rumus matematika.
+
+4. ormat Tampilan Matematika (LaTeX): Menampilkan rumus matematika
+dalam format cetak yang rapi dan standar akademis.
+
+\end{eulercomment}
+\eulersubheading{Contoh Sintaks Input pada Software EMT}
+\begin{eulercomment}
+Berikut adalah beberapa contoh perintah dasar pada EMT untuk berbagai
+cabang matematika:
+
+A. Operasi Aritmatika dan Numerik Dasar
+\end{eulercomment}
+\begin{eulerprompt}
+>25 * 4 + 150 / 3
+\end{eulerprompt}
+\begin{euleroutput}
+  150
+\end{euleroutput}
+\begin{eulerprompt}
+>sqrt(144) + sin(pi/6)
+\end{eulerprompt}
+\begin{euleroutput}
+  12.5
+\end{euleroutput}
+\begin{eulercomment}
+B. Komputasi Aljabar Simbolik (Maxima)
+\end{eulercomment}
+\begin{eulerprompt}
+>&expand((x + 5)*(x - 2))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                               2
+                              x  + 3 x - 10
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&factor(x^3 - 8)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    2
+                          (x - 2) (x  + 2 x + 4)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&solve(x^2 - 5*x + 6 = 0, x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [x = 3, x = 2]
+  
+\end{euleroutput}
+\begin{eulercomment}
+C. Visualisasi Grafik (2D)\\
+Memplot grafik fungsi \textdollar{}y = \textbackslash{}sin(x)\textdollar{} pada interval \textdollar{}-\textbackslash{}pi\textdollar{} hingga \textdollar{}\textbackslash{}pi\textdollar{}:
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("sin(x)", -pi, pi):
+\end{eulerprompt}
+\eulerimg{27}{images/Pertemuan 2 baru-001.png}
+\begin{eulercomment}
+D. Kalkulus Simbolik (Turunan \& Integral)
+\end{eulercomment}
+\begin{eulerprompt}
+>&diff(x^3 + 4*x^2 - 2*x, x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 2
+                              3 x  + 8 x - 2
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&integrate(sin(x), x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 - cos(x)
+  
+\end{euleroutput}
+\eulersubheading{Perbandingan Software Popular}
+\begin{eulerprompt}
+>$matrix(["Software", "Kategori", "Keunggulan", "Lisensi"], ["EMT", "Numerik + CAS", "Kombinasi Euler & Maxima", "Gratis"], ["GeoGebra", "Geometri/Dinamis", "Visualisasi 2D/3D Interaktif", "Gratis"], ["MATLAB", "Numerik", "Komputasi Matriks & Industri", "Berbayar"], ["Maxima", "CAS", "Aljabar Simbolik Murni", "Gratis"])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\begin{pmatrix}\mbox{ Software } & \mbox{ Kategori } & 
+ \mbox{ Keunggulan } & \mbox{ Lisensi } \\ \mbox{ EMT } & 
+ \mbox{ Numerik + CAS } & \mbox{ Kombinasi Euler \& Maxima } & 
+ \mbox{ Gratis } \\ \mbox{ GeoGebra } & \mbox{ Geometri/Dinamis } & 
+ \mbox{ Visualisasi 2D/3D Interaktif } & \mbox{ Gratis } \\ 
+ \mbox{ MATLAB } & \mbox{ Numerik } & 
+ \mbox{ Komputasi Matriks \& Industri } & \mbox{ Berbayar } \\ 
+ \mbox{ Maxima } & \mbox{ CAS } & \mbox{ Aljabar Simbolik Murni } & 
+ \mbox{ Gratis } \\ \end{pmatrix}
+\]
+\end{eulerformula}
+\end{eulernotebook}
+\end{document}

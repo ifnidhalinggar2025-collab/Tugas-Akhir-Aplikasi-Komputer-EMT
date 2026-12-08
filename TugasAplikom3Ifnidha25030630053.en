@@ -1,0 +1,338 @@
+﻿% ==========================================
+%% Nama : Ifnidha Linggar Aulia
+%% NIM  : 25030630053
+%% ==========================================
+% 
+% * Penerapan EMT untuk Penyelesaian Simbolik
+% 
+% Euler Math Toolbox (EMT) adalah perangkat lunak matematika bebas dan
+% terbuka (open-source) yang menggabungkan mesin komputasi numerik
+% dengan sistem aljabar simbolik Maxima. Kombinasi ini memungkinkan EMT
+% menyelesaikan berbagai bentuk perhitungan aljabar, mulai dari
+% manipulasi variabel, penyelesaian persamaan, hingga aljabar linear
+% lanjutan.
+% 
+% ** 1. Pengenalan Komputasi Simbolik pada EMT
+% 
+% Dalam komputasi matematika, terdapat perbedaan mendasar antara
+% komputasi numerik (menghasilkan angka desimal) dan komputasi
+% simbolik(mempertahankan variabel, variabel bebas, dan pecahan eksak).
+% 
+% - Simbol Maxima (&): Untuk menjalankan perintah aljabar simbolik
+% secara singkat di EMT, sintaks diawali dengan karakter ampersand (&).
+% 
+% - Operator Penugasan Simbolik (:=): Digunakan untuk mengoperasikan
+% fungsi atau variabel secara simbolik tanpa mengevaluasi nilainya
+% menjadi desimal.
+>// Mendefinsikan fungsi aljabar simbolik
+>function f(x) := x^3 - 3*x^2 + 4*x - 12
+>&f(x)
+
+                                 f(x)
+
+% ** 2. Manipulasi dan Penyederhanaan Ekspresi Aljabar
+% 
+% Manipulasi aljabar mencakup perluasan suku (expand), pemfaktoran
+% (factor), penyederhanaan bentuk pecahan (ratsimp), dan pemisahan
+% pecahan parsial (partfrac).
+% 
+% A. Penguraian (Expansion)
+%% Mengalikan bentuk faktor aljabar menjadi polinomial terpapar panjang.
+% 
+>// Menguraikan bentuk perkalian (x+2)^4
+>&expand((x + 2)^4)
+
+                     4      3       2
+                    x  + 8 x  + 24 x  + 32 x + 16
+
+>// Menguraikan bentuk perkalian beberapa suku
+>&expand((a + b)*(c - d)^2)
+
+               2      2                          2      2
+            b d  + a d  - 2 b c d - 2 a c d + b c  + a c
+
+% B. Pemfaktoran (Factorization)
+%% Mengubah bentuk ekspresi polinomial menjadi perkalian faktor-faktor
+% prima atau liniernya.
+% 
+>// Memfaktorkan persamaan polinomial derajat tinggi
+>&factor(x^4 - 16)
+
+                                         2
+                       (x - 2) (x + 2) (x  + 4)
+
+>// Memfaktorkan polinomial dengan dua variabel
+>&factor(x^3*y - x*y^3)
+
+                        - x y (y - x) (y + x)
+
+% C. Penyederhanaan Pecahan Aljabar (Rational Simplification)
+%% Menyamakan penyebut dan menyederhanakan ekspresi pecahan aljabar.
+>// Menyederhanakan penjumlahan pecahan aljabar
+>&ratsimp(1/(x + 1) + 2/(x + 2))
+
+                               3 x + 4
+                             ------------
+                              2
+                             x  + 3 x + 2
+
+>// Menyederhanakan pembagian ekspresi kompleks
+>&ratsimp((x^2 - 9)/(x^2 + 6*x + 9))
+
+                                x - 3
+                                -----
+                                x + 3
+
+% D. Pecahan Parsial (Partial Fractions)
+%% Pemisahan pecahan rasional kompleks menjadi suku-suku pecahan yang
+% lebih sederhana.
+>// Menguraikan pecahan rasional menjadi pecahan parsial
+>&partfrac((3*x + 5)/(x^2 + 3*x + 2), x)
+
+                              1       2
+                            ----- + -----
+                            x + 2   x + 1
+
+% ** 3. Substitusi Variabel dan Evaluasi
+%% Substitusi digunakan untuk mengganti suatu variabel atau sub-ekspresi
+% dengan nilai angka maupun simbol lain.
+>// Mengganti variabel x dengan nilai 3 pada ekspresi
+>&ratsubst(3, x, 2*x^3 - 5*x + 7)
+
+                                  46
+
+>// Mengganti variabel x dengan ekspresi (y + 1)
+>&ratsubst(y + 1, x, x^2 + 4*x + 4)
+
+                              2
+                             y  + 6 y + 9
+
+>&expand(%)
+
+                              2
+                             y  + 6 y + 9
+
+% ** 4. Penyelesaian Persamaan dan Pertidaksamaan
+%% EMT dapat menyelesaikan persamaan aljabar linear, kuadrat, polinomial
+% derajat tinggi, hingga pertidaksamaan secara eksak.
+% 
+% A. Persamaan Linear dan Kuadrat
+>// Persamaan linear sederhana
+>&solve(5*x - 15 = 0, x)
+
+                               [x = 3]
+
+>// Persamaan kuadrat (menghasilkan bentuk akar eksak)
+>&solve(2*x^2 - 8*x + 3 = 0, x)
+
+                      4 - sqrt(10)      sqrt(10) + 4
+                 [x = ------------, x = ------------]
+                           2                 2
+
+% B. Persamaan Polinomial Derajat Tinggi
+>// Mencari seluruh akar (termasuk akar kompleks jika ada)
+>&solve(x^3 - 6*x^2 + 11*x - 6 = 0, x)
+
+                        [x = 1, x = 2, x = 3]
+
+% C. Persamaan Parameter (Simbolik Utuh)
+>// Menyelesaikan persamaan kuadrat umum ax^2 + bx + c = 0
+>&solve(a*x^2 + b*x + c = 0, x)
+
+                     2                         2
+             - sqrt(b  - 4 a c) - b      sqrt(b  - 4 a c) - b
+        [x = ----------------------, x = --------------------]
+                      2 a                        2 a
+
+% ** 5. Sistem Persamaan Aljabar (SPL & Non-Linear)
+%% Untuk menyelesaikan sistem persamaan yang terdiri dari beberapa
+% variabel, gunakan tanda kurung siku [...] untuk mengelompokkan
+% persamaan dan variabel.
+% 
+% A. Sistem Persamaan Linear (SPL)
+%% Menyelesaikan sistem persamaan 3 variabel:
+>&matrix([x + y + z = 6], [2*x - y + z = 3], [3*x + 2*y - z = 4])
+
+                       [    z + y + x = 6    ]
+                       [                     ]
+                       [   z - y + 2 x = 3   ]
+                       [                     ]
+                       [ - z + 2 y + 3 x = 4 ]
+
+>&solve([x + y + z = 6, 2*x - y + z = 3, 3*x + 2*y - z = 4], [x, y, z])
+
+                       [[x = 1, y = 2, z = 3]]
+
+% B. Sistem Persamaan Non-Linear
+>// Sistem persamaan lingkaran dan garis
+>&solve([x^2 + y^2 = 25, x - y = 1], [x, y])
+
+                 [[x = 4, y = 3], [x = - 3, y = - 4]]
+
+% ** 6. Aljabar Linear Simbolik (Matriks dan Vektor)
+%% Selain operasi numerik, operasi matriks pada EMT dapat dilakukan
+% secara simbolik menggunakan elemen aljabar.
+% 
+% A. Definisi Matriks Simbolik
+>// Mendefinisikan matriks 2x2 dengan variabel
+>&A : [a, b; c, d]
+
+                               [ a  b ]
+                               [      ]
+                               [ c  d ]
+
+>&B : [x, y; z, w]
+
+                               [ x  y ]
+                               [      ]
+                               [ z  w ]
+
+% B. Operasi Dasar Matriks
+>// Perkalian matriks simbolik (menggunakan titik '.')
+>&A . B
+
+                       [ b z + a x  a y + b w ]
+                       [                      ]
+                       [ d z + c x  c y + d w ]
+
+>// Penjumlahan matriks
+>&A + B
+
+                           [ x + a  y + b ]
+                           [              ]
+                           [ z + c  w + d ]
+
+% C. Determinan, Invers, dan Transpose
+>// Transpose matriks
+>&transpose(A)
+
+                               [ a  c ]
+                               [      ]
+                               [ b  d ]
+
+>// Determinan matriks A
+>&determinant(A)
+
+                              a d - b c
+
+>// Invers matriks A
+>&invert(A)
+
+                     [      d             b     ]
+                     [  ---------   - --------- ]
+                     [  a d - b c     a d - b c ]
+                     [                          ]
+                     [       c           a      ]
+                     [ - ---------   ---------  ]
+                     [   a d - b c   a d - b c  ]
+
+% ** 7. Deret dan Sumasi Aljabar
+%% EMT mampu menghitung penjumlahan suku aljabar (summation) secara
+% simbolik.
+>// Menghitung jumlah deret aritmatika: 1 + 2 + ... + n
+>&sum(k, k, 1, n)
+
+                                n
+                               ====
+                               \
+                                >    k
+                               /
+                               ====
+                               k = 1
+
+>&simpsum: true
+
+                                 true
+
+>&sum(k, k, 1, n)
+
+                                 2
+                                n  + n
+                                ------
+                                  2
+
+>// Menghitung jumlah kuadrat: 1^2 + 2^2 + ... + n^2
+>&sum(k^2, k, 1, n)
+
+                              3      2
+                           2 n  + 3 n  + n
+                           ---------------
+                                  6
+
+>&expand(%)
+
+                              3    2
+                             n    n    n
+                             -- + -- + -
+                             3    2    6
+
+% ** 8. Ringkasan Perintah Penting Aljabar di EMT
+% 
+% 1. Menguraikan bentuk perkalian aljabar
+%% Perintah EMT: &expand(...)
+%% Contoh Output:
+>&expand((x+1)^3)
+
+                          3      2
+                         x  + 3 x  + 3 x + 1
+
+% 2. Memfaktorkan bentuk polinomial
+%% Perintah EMT: &factor(...)
+%% Contoh Output:
+>&factor(x^2-9)
+
+                           (x - 3) (x + 3)
+
+% 3. Menyederhanakan bentuk pecahan rasional
+%% Perintah EMT: &ratsimp(...)
+%% Contoh Output:
+>&ratsimp(1/x + 1/y)
+
+                                y + x
+                                -----
+                                 x y
+
+% 4. Menguraikan pecahan menjadi pecahan parsial
+%% Perintah EMT: &partfrac(...)
+%% Contoh Output: 
+>&partfrac(1/(x^2-1), x)
+
+                            1           1
+                        --------- - ---------
+                        2 (x - 1)   2 (x + 1)
+
+% 5. Mengganti variabel dengan nilai/ekspresi
+%% Perintah EMT: &ratsubst(...)
+%% Contoh Output: 
+>&ratsubst(2, x, x^2+1)
+
+                                  5
+
+% 6. Menyelesaikan persamaan / sistem persamaan
+%% Perintah EMT: &solve(...)
+%% Contoh Output: 
+>&solve(x^2-4=0, x)
+
+                           [x = - 2, x = 2]
+
+% 7. Menghitung determinan matriks simbolik
+%% Perintah EMT: &determinant(...)
+%% Contoh Output:
+>&determinant([a,b;c,d])
+
+                              a d - b c
+
+% 8. Menghitung invers matriks simbolik
+%% Perintah EMT: &invert(...)
+%% Contoh Output: 
+>&invert([a,b;c,d])
+
+                     [      d             b     ]
+                     [  ---------   - --------- ]
+                     [  a d - b c     a d - b c ]
+                     [                          ]
+                     [       c           a      ]
+                     [ - ---------   ---------  ]
+                     [   a d - b c   a d - b c  ]
+
+>
