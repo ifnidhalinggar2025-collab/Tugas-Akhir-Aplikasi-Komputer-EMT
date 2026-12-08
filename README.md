@@ -5,7 +5,7 @@ Repositori ini berisi kumpulan file praktikum dan makalah pemanfaatan **Euler Ma
 ## Identitas Penyusun
 * **Nama:** Ifnidha Linggar Aulia
 * **NIM:** 25030630053
-* **Program Studi:** Matematik
+* **Program Studi:** Matematika
 * **Fakultas:** Matematika dan Ilmu Pengetahuan Alam
 * **Universitas:** Universitas Negeri Yogyakarta
 
