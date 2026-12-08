@@ -1,0 +1,448 @@
+﻿% ==========================================
+%% Nama : Ifnidha Linggar Aulia
+%% NIM  : 25030630053
+%% ==========================================
+% 
+% * EMT untuk Statistika
+% 
+% Dalam buku catatan (notebook) ini, kita akan mendemonstrasikan plot
+% statistika utama, uji statistika, dan distribusi dalam Euler.
+%% Mari kita mulai dengan beberapa statistika deskriptif. Ini bukanlah
+% pengantar statistika, sehingga Anda mungkin memerlukan sedikit latar
+% belakang pengetahuan untuk memahami detailnya.
+% 
+% Misalkan terdapat hasil pengukuran berikut. Kita ingin menghitung
+% nilai rata-rata (mean) dan simpangan baku (standar deviasi) terukur.
+%% M=[1000,1004,998,997,1002,1001,998,1004,998,997]; ...
+%% median(M), mean(M), dev(M),
+%% Kita dapat menggambar diagram kotak-garis (box-and-whiskers plot)
+% untuk data tersebut. Dalam kasus ini, tidak terdapat pencilan
+% (outlier).
+>aspect(1.75); boxplot(M):
+% Kita menghitung peluang bahwa suatu nilai lebih besar dari 1005,
+% dengan mengasumsikan nilai-nilai terukur tersebut berasal dari
+% distribusi normal.
+% 
+% Semua fungsi untuk distribusi di Euler diakhiri dengan ...dis dan
+% menghitung distribusi peluang kumulatif (CDF/CPF).
+%% latex: \text{normaldis(x,m,d)}=\int_{-\infty}^x \frac{1}{d\sqrt{2\pi}}e^{-\frac{1}{2}(\frac{t-m}{d})^2}\ dt.
+% %image% TugasAplikom13-14Ifnidha25030630053-001.png
+% // latex: \text{normaldis(x,m,d)}=\int_{-\infty}^x \frac{1}{d\sqrt{2\pi}}e^{-\frac{1}{2}(\frac{t-m}{d})^2}\ dt.
+%% latex: \text{normaldis(x,m,d)}=\int_{-\infty}^x \frac{1}{d\sqrt{2\pi}}e^{-\frac{1}{2}(\frac{t-m}{d})^2}\ dt.
+% %image% TugasAplikom13-14Ifnidha25030630053-002.png
+% // latex: \text{normaldis(x,m,d)}=\int_{-\infty}^x \frac{1}{d\sqrt{2\pi}}e^{-\frac{1}{2}(\frac{t-m}{d})^2}\ dt.
+% 
+% Kita mencetak hasilnya dalam bentuk persen (%) dengan ketelitian 2
+% angka menggunakan fungsi print.
+>M=[1000,1004,998,997,1002,1001,998,1004,998,997]; 
+>median(M), mean(M), dev(M),
+999
+999.9
+2.72641400622
+>print((1-normaldis(1005,mean(M),dev(M)))*100,2,unit=" %")
+      3.07 %
+% Untuk contoh berikutnya, kita asumsikan jumlah pria dalam rentang
+% ukuran tinggi badan berikut.
+>r=155.5:4:187.5; v=[22,71,136,169,139,71,32,8];
+% Berikut adalah plot dari distribusi tersebut.
+>plot2d(r,v,a=150,b=200,c=0,d=190,bar=1,style="\/"):
+ %image% TugasAplikom13-14Ifnidha25030630053-003.png
+% Kita dapat memasukkan data mentah tersebut ke dalam sebuah tabel.
+%% Tabel adalah suatu metode untuk menyimpan data statistika. Tabel kita
+% harus berisi tiga kolom: Batas bawah rentang, batas atas rentang, dan
+% jumlah pria dalam rentang tersebut.
+%% Tabel dapat dicetak dengan judul kolom (header). Kita menggunakan
+% vektor string untuk mengatur judul kolomnya.
+>T:=r[1:8]' | r[2:9]' | v'; writetable(T,labc=["BB","BA","Frek"])
+        BB        BA      Frek
+     155.5     159.5        22
+     159.5     163.5        71
+     163.5     167.5       136
+     167.5     171.5       169
+     171.5     175.5       139
+     175.5     179.5        71
+     179.5     183.5        32
+     183.5     187.5         8
+% Jika kita membutuhkan nilai rata-rata dan statistik lainnya dari
+% ukuran tersebut, kita perlu menghitung titik tengah dari setiap
+% rentang. Kita dapat menggunakan dua kolom pertama dari tabel kita
+% untuk hal ini.
+%% Simbol "|" digunakan untuk memisahkan kolom, fungsi "writetable"
+% digunakan untuk menuliskan tabel, dengan opsi "labc" untuk menentukan
+% judul kolom.
+>(T[,1]+T[,2])/2 // titik tengah setiap interval
+        157.5 
+        161.5 
+        165.5 
+        169.5 
+        173.5 
+        177.5 
+        181.5 
+        185.5 
+% Namun, akan lebih mudah jika melipat (fold) rentang tersebut dengan
+% vektor [1/2, 1/2].
+>M=fold(r,[0.5,0.5])
+[157.5,  161.5,  165.5,  169.5,  173.5,  177.5,  181.5,  185.5]
+% Sekarang kita dapat menghitung rata-rata dan simpangan baku dari
+% sampel dengan frekuensi yang diberikan.
+>{m,d}=meandev(M,v); m, d,
+169.901234568
+5.98912964449
+% Mari kita tambahkan kurva distribusi normal dari nilai-nilai tersebut
+% ke plot batang di atas. Rumus distribusi normal dengan rata-rata m dan
+% simpangan baku d adalah:
+%% latex: y=\frac{1}{d\sqrt{2\pi}}e^{\frac{-(x-m)^2}{2d^2}}.
+% %image% TugasAplikom13-14Ifnidha25030630053-004.png
+% // latex: y=\frac{1}{d\sqrt{2\pi}}e^{\frac{-(x-m)^2}{2d^2}}.
+%% latex: y=\frac{1}{d\sqrt{2\pi}}e^{\frac{-(x-m)^2}{2d^2}}.
+% %image% TugasAplikom13-14Ifnidha25030630053-005.png
+% // latex: y=\frac{1}{d\sqrt{2\pi}}e^{\frac{-(x-m)^2}{2d^2}}.
+% 
+% Karena nilainya berada di antara 0 dan 1, untuk memplotnya pada
+% diagram batang, kurva tersebut harus dikalikan dengan 4 kali jumlah
+% total data (lebar kelas × total frekuensi).
+>plot2d("qnormal(x,m,d)*sum(v)*4",...
+>
+>xmin=min(r),xmax=max(r),thickness=3,add=1):
+ %image% TugasAplikom13-14Ifnidha25030630053-006.png
+% * Tabel (Tables)
+% Di dalam direktori buku catatan ini Anda akan menemukan sebuah file
+% berisi tabel. Data tersebut merepresentasikan hasil survei. Berikut
+% adalah empat baris pertama dari file tersebut. Data ini berasal dari
+% buku daring berbahasa Jerman "Einführung in die Statistik mit R" oleh
+%% A. Handl.
+>printfile("table.dat",4);
+% Tabel tersebut berisi 7 kolom angka atau token (string). Kita ingin
+% membaca tabel dari file tersebut. Pertama, kita menggunakan terjemahan
+% kita sendiri untuk token-token tersebut.
+% 
+% 
+% Untuk itu, kita mendefinisikan himpunan token. Fungsi strtokens()
+% menghasilkan vektor string token dari suatu string yang diberikan.
+%% mf:=["m","f"]; yn:=["y","n"]; ev:=strtokens("g vg m b vb");
+% 
+% Sekarang kita membaca tabel dengan terjemahan ini.
+% 
+% rgumen tok2, tok4, dst. adalah terjemahan untuk kolom-kolom tabel.
+% Argumen ini tidak ada dalam daftar parameter standar readtable(),
+% sehingga Anda perlu memberikannya menggunakan tanda ":=".
+>{MT,hd}=readtable("table.dat",tok2:=mf,tok4:=yn,tok5:=ev,tok7:=yn);
+>load over statistics;
+% Untuk mencetaknya, kita perlu menentukan himpunan token yang sama.
+% Kita hanya mencetak sepuluh baris pertama saja.
+>writetable(MT[1:10],labc=hd,wc=5,tok2:=mf,tok4:=yn,tok5:=ev,tok7:=yn);
+% Tanda titik "." merepresentasikan nilai yang tidak tersedia (kosong).
+%% Jika kita tidak ingin menentukan token untuk terjemahan di awal, kita
+% cukup menentukan kolom mana saja yang berisi token dan bukan angka.
+>ctok=[2,4,5,7]; {MT,hd,tok}=readtable("table.dat",ctok=ctok);
+% Fungsi readtable() sekarang mengembalikan himpunan token yang
+% ditemukan.
+%% Tabel tersebut berisi entri dari file dengan token yang telah
+% diterjemahkan menjadi angka.
+%% String khusus NA="." diinterpretasikan sebagai "Not Available" (Tidak
+% Tersedia), dan mendapatkan nilai NAN (Not a Number) di dalam tabel.
+% Terjemahan ini dapat diubah dengan parameter NA dan NAval.
+% 
+% Berikut adalah isi tabel dengan angka-angka yang belum diterjemahkan
+% kembali ke token.
+>writetable(MT,wc=5)
+% Bahasa EMT tentu saja dapat digunakan untuk memprogram fungsi-fungsi
+% baru. Misalnya, kita mendefinisikan fungsi kemencengan (skewness).
+%% latex: \text{sk}(x) = \dfrac{\sqrt{n} \sum_i (x_i-m)^3}{\left(\sum_i (x_i-m)^2\right)^{3/2}}
+% %image% TugasAplikom13-14Ifnidha25030630053-007.png
+% // latex: \text{sk}(x) = \dfrac{\sqrt{n} \sum_i (x_i-m)^3}{\left(\sum_i (x_i-m)^2\right)^{3/2}}
+%% latex: \text{sk}(x) = \dfrac{\sqrt{n} \sum_i (x_i-m)^3}{\left(\sum_i (x_i-m)^2\right)^{3/2}}
+% %image% TugasAplikom13-14Ifnidha25030630053-008.png
+% // latex: \text{sk}(x) = \dfrac{\sqrt{n} \sum_i (x_i-m)^3}{\left(\sum_i (x_i-m)^2\right)^{3/2}}
+%% di mana m adalah nilai rata-rata dari x.
+% 
+% * Simulasi Monte Carlo (Monte Carlo Simulation) 
+% Euler dapat digunakan untuk mensimulasikan kejadian acak. Kita sudah
+% melihat contoh sederhananya di atas. Berikut adalah contoh lain yang
+% mensimulasikan 1000 kali pelemparan 3 buah dadu, dan mencari
+% distribusi dari jumlah mata dadunya.
+>ds:=sum(intrandom(1000,3,6))';  fs=getmultiplicities(3:18,ds)
+[7,  12,  27,  54,  56,  106,  108,  119,  126,  122,  93,  65,  53,
+35,  11,  6]
+>columnsplot(fs,lab=3:18):
+ %image% TugasAplikom13-14Ifnidha25030630053-009.png
+% Menentukan distribusi teoretis yang diharapkan tidaklah terlalu mudah.
+% Kita menggunakan rekursi tingkat lanjut untuk hal ini.
+% 
+% Fungsi berikut menghitung banyaknya cara angka k dapat
+% direpresentasikan sebagai penjumlahan dari n bilangan dalam rentang 1
+% hingga m. Fungsi ini bekerja secara rekursif.
+% 
+% Berikut adalah hasil untuk tiga kali pelemparan dadu (serta contoh 5
+% dadu bersisi 5).
+>countways(5:25,5,5)
+>cw=countways(3:18,3,6)
+% Kita tambahkan nilai harapan teoretis ke dalam plot.
+>plot2d(cw/6^3*1000,>add); plot2d(cw/6^3*1000,>points,>add):
+% Untuk simulasi lainnya, simpangan baku dari nilai rata-rata n variabel
+% acak berdistribusi normal baku (0-1) adalah 1/sqrt(n).
+>longformat; 1/sqrt(10)
+% Mari kita periksa hal ini dengan simulasi. Kita menghasilkan 10000
+% kali 10 vektor acak.
+>M=normal(10000,10); dev(mean(M)')
+>plot2d(mean(M)',>distribution):
+% Median dari 10 bilangan acak berdistribusi normal baku memiliki
+% simpangan baku yang lebih besar dibandingkan rata-ratanya.
+>dev(median(M)')
+% Karena kita dapat dengan mudah membangkitkan jalan acak (random walk),
+% kita dapat mensimulasikan proses Wiener. Kita mengambil 1000 langkah
+% dari 1000 proses. Kemudian kita memplot simpangan baku dan rata-rata
+% dari langkah ke-n proses tersebut bersama dengan nilai harapannya
+% dalam warna merah.
+>n=1000; m=1000; M=cumsum(normal(n,m)/sqrt(m)); 
+>t=(1:n)/n; figure(2,1);
+>figure(1); plot2d(t,mean(M')'); plot2d(t,0,color=red,>add);
+>figure(2); plot2d(t,dev(M')'); plot2d(t,sqrt(t),color=red,>add);
+>figure(0):
+% * Uji Statistika (Tests)
+% Uji hipotesis adalah alat penting dalam statistika. Di Euler, banyak
+% uji statistika telah diimplementasikan. Semua fungsi uji ini
+% mengembalikan nilai-p (p-value), yaitu peluang kesalahan tipe I yang
+% kita terima jika kita menolak hipotesis nol (H0).
+% 
+% Sebagai contoh, kita menguji pelemparan dadu untuk distribusi seragam.
+% Pada 600 pelemparan, kita memperoleh nilai-nilai berikut yang kemudian
+% kita masukkan ke dalam uji chi-kuadrat.
+>chitest([90,103,114,101,103,89],dup(100,6)')
+% Uji chi-kuadrat juga memiliki mode yang menggunakan simulasi Monte
+% Carlo untuk menguji statistik tersebut. Hasilnya seharusnya hampir
+% sama. Parameter >p menginterpretasikan vektor kedua sebagai vektor
+% peluang.
+>chitest([90,103,114,101,103,89],dup(1/6,6)',>p,>montecarlo)
+% Nilai p-value ini terlalu besar (> 0.05). Jadi kita tidak dapat
+% menolak hipotesis distribusi seragam. Ini tidak membuktikan bahwa dadu
+% kita sepenuhnya adil, tetapi kita tidak memiliki cukup bukti untuk
+% menolak hipotesis tersebut.
+% 
+% Selanjutnya kita membangkitkan 6000 pelemparan dadu menggunakan
+% pembangkit bilangan acak, dan melakukan pengujian yang sama.
+>n=1000; t=random([1,n*6]); chitest(count(t*6,6),dup(n,6)')
+% Mari kita uji nilai rata-rata populasi sebesar 200 dengan uji-t
+% (t-test).
+>s=200+normal([1,100])*10;
+>ttest(mean(s),dev(s),100,200)
+% Fungsi ttest() membutuhkan nilai rata-rata sampel, simpangan baku
+% sampel, jumlah data, dan nilai rata-rata hipotesis yang diuji.
+% 
+% Sekarang mari kita periksa apakah dua pengukuran memiliki rata-rata
+% yang sama. Kita menolak hipotesis bahwa keduanya memiliki rata-rata
+% yang sama jika hasilnya < 0.05.
+>tcomparedata(normal(1,10),normal(1,10))
+% Jika kita menambahkan bias sebesar 2 ke salah satu distribusi, kita
+% akan mendapatkan lebih banyak penolakan H0 (p-value sangat kecil).
+% Ulangi simulasi ini beberapa kali untuk melihat efeknya.
+>tcomparedata(normal(1,10),normal(1,10)+2)
+% Pada contoh berikutnya, kita membangkitkan 20 pelemparan dadu acak
+% sebanyak 100 kali dan menghitung kemunculan angka 1 di dalamnya.
+% Rata-rata kemunculan angka 1 seharusnya adalah 20/6 = 3.33.
+>R=random(100,20); R=sum(R*6<=1)'; mean(R)
+% Sekarang kita membandingkan jumlah kemunculan angka 1 tersebut dengan
+% distribusi binomial. Pertama kita plot distribusi kemunculan angka 1.
+>plot2d(R,distribution=max(R)+1,even=1,style="\/"):
+>t=count(R,21);
+>n=0:20; b=bin(20,n)*(1/6)^n*(5/6)^(20-n)*100;
+>t1=sum(t[1:2])|t[3:7]|sum(t[8:21])
+>b1=sum(b[1:2])|b[3:7]|sum(b[8:21]);
+% Uji chi-kuadrat menolak hipotesis bahwa distribusi kita mengikuti
+% distribusi binomial jika hasilnya < 0.05.
+>chitest(t1,b1)
+% Contoh berikut berisi hasil pemungutan suara dua kelompok orang
+% (misalnya pria dan wanita) yang memilih salah satu dari enam partai.
+>A=[23,37,43,52,64,74;27,39,41,49,63,76];
+>writetable(A,wc=6,labr=["m","f"],labc=1:6)
+% Kita ingin menguji independensi (kebebasan) pilihan partai terhadap
+% jenis kelamin. Uji tabel chi-kuadrat melakukan hal ini. Hasil
+% p-value-nya terlalu besar untuk menolak independensi, sehingga kita
+% tidak dapat menyimpulkan bahwa pilihan politik bergantung pada jenis
+% kelamin berdasarkan data ini.
+>tabletest(A)
+% Berikut adalah tabel frekuensi harapan jika diasumsikan kedua variabel
+% saling bebas.
+>writetable(expectedtable(A),wc=6,dc=1,labr=["m","f"],labc=1:6)
+% Kita dapat menghitung koefisien kontingensi terkoreksi. Karena
+% nilainya sangat dekat dengan 0, kita simpulkan bahwa pilihan suara
+% tidak bergantung pada jenis kelamin.
+>contingency(A)
+% * Beberapa Uji Lainnya (Some More Tests)
+% Selanjutnya kita menggunakan analisis varians (uji-F) untuk menguji
+% tiga sampel data berdistribusi normal apakah memiliki nilai rata-rata
+% yang sama. Metode ini disebut ANOVA (Analysis of Variance). Di Euler,
+% digunakan fungsi varanalysis().
+>x1=[109,111,98,119,91,118,109,99,115,109,94]; mean(x1),
+>x2=[120,124,115,139,114,110,113,120,117]; mean(x2),
+>x3=[120,112,115,110,105,134,105,130,121,111]; mean(x3)
+>varanalysis(x1,x2,x3)
+% Ini berarti kita menolak hipotesis bahwa ketiga sampel memiliki
+% rata-rata yang sama, dengan peluang kesalahan sebesar 1.38% (p =
+% 0.0138 < 0.05).
+% 
+% Terdapat juga uji median (mediantest), yang menguji kesamaan median
+% dari dua sampel dengan membandingkannya terhadap median gabungan.
+>a=[56,66,68,49,61,53,45,58,54];
+>b=[72,81,51,73,69,78,59,67,65,71,68,71];
+>mediantest(a,b)
+% Uji lain untuk kesamaan distribusi adalah uji peringkat (rank test /
+% Mann-Whitney U). Uji ini jauh lebih tajam daripada uji median.
+>ranktest(a,b)
+% Pada contoh berikut, kedua distribusi memiliki nilai rata-rata
+% teoretis yang sama (0.5).
+>ranktest(random(1,100),random(1,50)*3-1)
+% Sekarang mari kita simulasikan dua perlakuan a dan b yang diberikan
+% kepada orang yang sama (data berpasangan).
+>a=[8.0,7.4,5.9,9.4,8.6,8.2,7.6,8.1,6.2,8.9];
+>b=[6.8,7.1,6.8,8.3,7.9,7.2,7.4,6.8,6.8,8.1];
+% Uji tanda (sign test) menentukan apakah perlakuan a berbeda/lebih baik
+% dari b.
+>signtest(a,b)
+% Nilai kesalahan (p = 0.0547) ini sedikit terlalu besar pada taraf 5%,
+% sehingga kita belum dapat menolak hipotesis bahwa a sama baiknya
+% dengan b.
+% 
+% Uji Wilcoxon lebih tajam daripada uji tanda karena memperhitungkan
+% besaran kuantitatif dari selisihnya.
+>wilcoxon(a,b)
+% Mari kita coba dua pengujian lagi menggunakan deret data acak yang
+% dibangkitkan.
+>wilcoxon(normal(1,20),normal(1,20)-1)
+>wilcoxon(normal(1,20),normal(1,20))
+% * Bilangan Acak (Random Numbers)
+% Berikut adalah pengujian untuk pembangkit bilangan acak (RNG). Euler
+% menggunakan generator yang sangat baik, sehingga kita tidak perlu
+% mengkhawatirkan adanya masalah.
+% 
+% Pertama kita bangkitkan sepuluh juta bilangan acak dalam selang [0,1].
+>n:=10000000; r:=random(1,n);
+% Selanjutnya kita hitung jarak antar indeks dari dua bilangan yang
+% nilainya kurang dari 0.05.
+>a:=0.05; d:=differences(nonzeros(r<a));
+% Akhirnya, kita plot frekuensi kemunculan setiap jarak tersebut dan
+% membandingkannya dengan nilai harapan teoretisnya (distribusi
+% geometrik).
+>m=getmultiplicities(1:100,d); plot2d(m);
+>plot2d("n*(1-a)^(x-1)*a^2",color=red,>add):
+>remvalue n;
+% * Pengantar untuk Pengguna Proyek R (Introduction for Users of the R
+% Project)
+%% Jelas bahwa EMT tidak bersaing dengan R sebagai paket perangkat lunak
+% statistika khusus. Namun, banyak prosedur dan fungsi statistika yang
+% juga tersedia di EMT, sehingga EMT dapat memenuhi kebutuhan dasar.
+% Selain itu, EMT dilengkapi dengan paket numerik dan sistem aljabar
+% komputer (CAS).
+% 
+% Bagian buku catatan ini ditujukan bagi Anda yang sudah terbiasa dengan
+% R, tetapi perlu mengetahui perbedaan sintaksis antara EMT dan R. Kita
+% akan memberikan gambaran umum mengenai hal-hal yang jelas maupun yang
+% kurang jelas untuk diketahui, serta cara bertukar data di antara kedua
+% sistem.
+% 
+% * Sintaksis Dasar (Basic Syntax)
+% Hal pertama yang Anda pelajari di R adalah membuat vektor. Di EMT,
+% perbedaan utamanya adalah operator ":" dapat menerima ukuran langkah
+% (step size) di tengahnya, serta memiliki tingkat prioritas ikatan
+% (binding power) yang rendah.
+>n=10; 0:n/20:n-1
+% Fungsi c() tidak ada di EMT. Anda dapat langsung menggunakan tanda
+% kurung siku untuk menggabungkan elemen-elemen vektor.
+%% Contoh berikut, seperti banyak contoh lainnya, diambil dari dokumen
+% "Introduction to R" yang disertakan bersama proyek R.
+>x=[10.4, 5.6, 3.1, 6.4, 21.7]; [x,0,x]
+% Operator titik dua dengan ukuran langkah di EMT menggantikan fungsi
+% seq() di R. Kita dapat mendefinisikan fungsi seq() sendiri di EMT.
+>function seq(a,b,c) := a:b:c;
+>seq(0,-0.1,-1)
+% Fungsi rep() dari R tidak tersedia secara bawaan di EMT. Untuk masukan
+% vektor, fungsi tersebut dapat ditulis sebagai berikut.
+>function rep(x:vector,n:index) := flatten(dup(x,n));
+>rep(x,2)
+% Perhatikan bahwa "=" atau ":=" digunakan untuk penugasan nilai
+% (assignment). Operator "->" digunakan untuk konversi satuan di EMT.
+>125km -> " miles"
+% Operator "<-" untuk penugasan nilai di R sering membingungkan.
+% Perintah berikut di EMT akan membandingkan apakah a lebih kecil dari
+% -4.
+>a=2; a<-4
+% EMT dan R sama-sama memiliki vektor bertipe boolean. Namun di EMT,
+% angka 0 dan 1 digunakan untuk merepresentasikan salah (false) dan
+% benar (true), yang dapat langsung dipakai dalam operasi aritmetika.
+>x<5, %*x
+% EMT menampilkan pesan kesalahan atau menghasilkan nilai NAN tergantung
+% pada pengaturan flag "errors".
+>errors off; 0/0, isNAN(sqrt(-1)), errors on;
+% String di R dan EMT bekerja dengan cara serupa. Di EMT, string dapat
+% berupa string Unicode dan mendukung entitas HTML jika diawali dengan
+% u"...".
+>u"&#169; Ren&eacute; Grothmann"
+% Perintah berikut dapat menampilkan karakter Unicode berdasarkan kode
+% desimalnya (tergantung font sistem Anda).
+>chartoutf([480])
+% Penggabungan string dilakukan dengan operator "+" atau "|". Angka akan
+% otomatis diubah menjadi teks sesuai format yang aktif.
+>"pi = "+pi
+% * Pengindeksan (Indexing)
+% Sebagian besar pengindeksan bekerja sama seperti di R. Namun, EMT
+% menginterpretasikan indeks negatif dari arah belakang vektor,
+% sedangkan R menginterpretasikan x[-n] sebagai vektor x tanpa elemen
+% ke-n.
+>x, x[1:3], x[-2]
+% Perilaku penghapusan elemen seperti di R dapat dicapai di EMT
+% menggunakan fungsi drop().
+>drop(x,2)
+% Vektor logika tidak diperlakukan secara otomatis sebagai indeks di
+% EMT. Anda perlu mengekstrak indeks elemen yang bernilai tidak nol
+% terlebih dahulu menggunakan nonzeros().
+>x, x>5, x[nonzeros(x>5)]
+% Sama seperti di R, vektor indeks dapat berisi pengulangan.
+>x[[1,2,2,1]]
+% Penamaan indeks secara langsung tidak didukung pada vektor EMT, namun
+% kita dapat menirunya dengan mendefinisikan fungsi pencari indeks
+% berikut.
+>function sel (v,i,s) := v[indexof(s,i)];
+>s=["first","second","third","fourth"]; sel(x,["first","third"],s)
+% * Tipe Data (Data Types)
+% EMT memiliki tipe data yang lebih tetap dibandingkan R. Di R, vektor
+% dapat tumbuh dinamis dengan mengisi indeks di luar batasnya, sedangkan
+% di EMT hal ini tidak dimungkinkan.
+% 
+% Cara penyambungan vektor di dalam perulangan berikut kurang efisien
+% karena menyalin memori berulang kali.
+>v=[]; for i=1 to 10000; v=v|i; end;
+% Cara yang jauh lebih efisien adalah mengalokasikan ukuran vektor
+% terlebih dahulu menggunakan zeros().
+>v=zeros(10000); for i=1 to 10000; v[i]=i; end;
+% Untuk mengubah tipe data menjadi bilangan kompleks di EMT, gunakan
+% fungsi complex().
+>complex(1:4)
+% Konversi ke string hanya berlaku untuk tipe data dasar. Untuk
+% memformat vektor menjadi string, kita dapat menulis fungsi sendiri.
+>function tostr (v) ...
+$s="[";
+$loop 1 to length(v);
+$   s=s+print(v[#],2,0);
+$   if #<length(v) then s=s+","; endif;
+$end;
+$return s+"]";
+$endfunction
+>tostr(linspace(0,1,10))
+% * Masukan dan Keluaran File (Membaca dan Menulis Data)
+% 
+% Fungsi sederhana untuk menyimpan dan membaca matriks dari file adalah
+% writematrix() dan readmatrix().
+>a=random(1,100); mean(a), dev(a),
+>filename="test.dat";
+>writematrix(a',filename);
+>a=readmatrix(filename)';
+>fileremove(filename);
+>mean(a), dev(a),
+% * Membaca Data dari Web (Reading from the Web) 
+% Situs web atau file dengan alamat URL dapat dibuka di EMT dan dibaca
+% baris demi baris menggunakan urlopen() dan urlgetline().
+% 
+% * Masukan dan Keluaran Variabel (Input and Output of Variabl
+% Dapat menyimpan variabel dalam format definisi sintaksis Euler ke file
+% atau menampilkannya ke layar menggunakan writevar().
+>

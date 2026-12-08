@@ -1,0 +1,413 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{eumat}
+
+\begin{document}
+\begin{eulernotebook}
+\begin{eulercomment}
+==========================================\\
+Nama : Ifnidha Linggar Aulia\\
+NIM  : 25030630053\\
+==========================================
+
+\begin{eulercomment}
+\eulerheading{Visualisasi dan Perhitungan Geometri dengan Euler Math Toolbox (EMT)}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{1. Memanggil Program geometry.e}
+\begin{eulercomment}
+Sebelum menggunakan fungsi-fungsi dan perintah untuk visualisasi
+maupun perhitungan geometri, file program geometry.e harus dipanggil
+terlebih dahulu.
+\end{eulercomment}
+\begin{eulerprompt}
+>load geometry;
+\end{eulerprompt}
+\eulersubheading{2. Mengatur Luas Bidang Koordinat}
+\begin{eulercomment}
+Langkah pertama sebelum menggambar objek geometri adalah menentukan
+rentang sumbu-\textdollar{}x\textdollar{} dan sumbu-\textdollar{}y\textdollar{} pada bidang koordinat menggunakan
+setPlotRange() serta menjaga rasio skala agar tetap proporsional
+menggunakan aspect(1).
+\end{eulercomment}
+\begin{eulerprompt}
+>setPlotRange(-6, 6, -6, 6);
+>aspect(1);
+\end{eulerprompt}
+\eulersubheading{3. Menggambar Titik, Ruas Garis, Garis, Segi Banyak, Lingkaran,}
+\begin{eulercomment}
+Ellips, Parabola, dan Hiperbola\\
+Semua objek geometri yang digambar akan ditampilkan pada satu bidang
+koordinat yang sama hingga didefinisikan bidang koordinat baru.
+Berikut adalah cara menggambar berbagai objek geometri dasar dan
+irisan kerucut:
+\end{eulercomment}
+\begin{eulerprompt}
+>setPlotRange(-6, 6, -6, 6); aspect(1);
+>A=[1,2]; B=[-3,1]; C=[2,-2];
+>plotPoint(A, "A"); plotPoint(B, "B"); plotPoint(C, "C");
+>plotSegment(A, B, "AB");
+>g=lineThrough(B, C); plotLine(g, "g");
+>P_poly=[A_B_C_A]; plot2d(P_poly[1], P_poly[2], add=1, color=2);
+\end{eulerprompt}
+\begin{euleroutput}
+  Variable poly not found!
+  Error in:
+  P_poly=[A_B_C_A]; plot2d(P_poly[1], P_poly[2], add=1, color=2) ...
+        ^
+\end{euleroutput}
+\begin{eulerprompt}
+>c=circleWithCenter([0,0], 3); plotCircle(c, "Lingkaran");
+>plot2d("x^2/16 + y^2/4 - 1", level=0, add=1, contourcolor=3);
+>plot2d("0.5*x^2 - 2", add=1, color=4);
+>plot2d("x^2/4 - y^2/9 - 1", level=0, add=1, contourcolor=5):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom11-12Ifnidha25030630053-001.png}
+\eulersubheading{4. Menentukan Titik Tengah dan Titik Potong Objek Geometri}
+\begin{eulercomment}
+Kita dapat menentukan titik tengah suatu ruas garis, titik potong
+antara dua garis lurus, titik potong garis dengan lingkaran, serta
+titik potong antara dua lingkaran.
+\end{eulercomment}
+\begin{eulerprompt}
+>A=[0,0]; B=[4,4]; C=[0,4]; D=[4,0];
+>M=(A+B)/2
+\end{eulerprompt}
+\begin{euleroutput}
+  [2,  2]
+\end{euleroutput}
+\begin{eulerprompt}
+>g1=lineThrough(A, B); g2=lineThrough(C, D);
+>P_garis=lineIntersection(g1, g2)
+>c1=circleWithCenter([2,2], 2);
+>\{P1, P2, f1\}=lineCircleIntersections(g1, c1);
+>P1, P2
+\end{eulerprompt}
+\begin{euleroutput}
+  [3.41421,  3.41421]
+  [0.585786,  0.585786]
+\end{euleroutput}
+\begin{eulerprompt}
+>c2=circleWithCenter([4,2], 2);
+>\{Q1, Q2, f2\}=circleCircleIntersections(c1, c2);
+>Q1, Q2
+\end{eulerprompt}
+\begin{euleroutput}
+  [3,  3.73205]
+  [3,  0.267949]
+\end{euleroutput}
+\eulersubheading{5. Menentukan Persamaan Garis (Melalui Dua Titik, Garis Sumbu,}
+\begin{eulercomment}
+Garis Bagi, dan Garis Berat)\\
+Dengan memanfaatkan komputer aljabar simbolik Maxima (menggunakan
+tanda \&), kita dapat memperoleh bentuk persamaan aljabar eksak dari
+berbagai jenis garis.
+\end{eulercomment}
+\begin{eulerprompt}
+>A&=[1,0]; B&=[5,2]; C&=[2,4];
+>g_AB &= lineThrough(A, B);
+>$getLineEquation(g_AB, x, y)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+{\it g\_\_AB}_{2}\,y+{\it g\_\_AB}_{1}\,x={\it g\_\_AB}_{3}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>g_sumbu &= middlePerpendicular(A, B);
+>$getLineEquation(g_sumbu, x, y)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+{\it g\_\_sumbu}_{2}\,y+{\it g\_\_sumbu}_{1}\,x={\it g\_\_sumbu}_{3
+ }
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>g_bagi &= angleBisector(A, B, C);
+>$getLineEquation(g_bagi, x, y)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+{\it g\_\_bagi}_{2}\,y+{\it g\_\_bagi}_{1}\,x={\it g\_\_bagi}_{3}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>M_AB &= (A+B)/2;
+>g_berat &= lineThrough(C, M_AB);
+>$getLineEquation(g_berat, x, y)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+{\it g\_\_berat}_{2}\,y+{\it g\_\_berat}_{1}\,x={\it g\_\_berat}_{3
+ }
+\]
+\end{eulerformula}
+\eulersubheading{6. Menentukan Titik Pusat dan Jari-Jari Suatu Lingkaran}
+\begin{eulercomment}
+Fungsi getCircleCenter() dan getCircleRadius() digunakan untuk
+mengekstrak koordinat titik pusat serta panjang jari-jari dari suatu
+objek lingkaran.
+\end{eulercomment}
+\begin{eulerprompt}
+>c=circleThrough([0,0], [4,0], [0,3]);
+>pusat=getCircleCenter(c)
+\end{eulerprompt}
+\begin{euleroutput}
+  [2,  1.5]
+\end{euleroutput}
+\begin{eulerprompt}
+>jari2=getCircleRadius(c)
+\end{eulerprompt}
+\begin{euleroutput}
+  2.5
+\end{euleroutput}
+\eulersubheading{7. Menentukan Persamaan Lingkaran yang Melalui Tiga Titik}
+\begin{eulercomment}
+Lingkaran yang melalui tiga titik tidak segaris dapat dibentuk dengan
+fungsi circleThrough(), lalu persamaannya ditampilkan secara simbolik
+menggunakan getCircleEquation().
+\end{eulercomment}
+\begin{eulerprompt}
+>A&=[1,0]; B&=[0,1]; C&=[2,2];
+>L &= circleThrough(A, B, C);
+>$getCircleEquation(L, x, y)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left(y-\frac{7}{6}\right)^2+\left(x-\frac{7}{6}\right)^2=\frac{25
+ }{18}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$expand(getCircleEquation(L, x, y))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+y^2-\frac{7\,y}{3}+x^2-\frac{7\,x}{3}+\frac{49}{18}=\frac{25}{18}
+\]
+\end{eulerformula}
+\eulersubheading{8. Menentukan Titik Pusat dan Jari-Jari Lingkaran Luar dan}
+\begin{eulercomment}
+Lingkaran Dalam Segitiga\\
+Titik pusat lingkaran luar segitiga merupakan perpotongan garis-garis
+sumbu sisi segitiga (atau langsung melalui circleThrough), sedangkan
+titik pusat lingkaran dalam merupakan titik potong garis-garis bagi
+sudut segitiga.
+\end{eulercomment}
+\begin{eulerprompt}
+>A=[1,0]; B=[0,1]; C=[2,2];
+>setPlotRange(-0.5, 2.5, -0.5, 2.5); aspect(1);
+>plotSegment(A,B); plotSegment(B,C); plotSegment(C,A);
+>c_luar=circleThrough(A, B, C);
+>O_luar=getCircleCenter(c_luar)
+>R_luar=getCircleRadius(c_luar)
+>plotPoint(O_luar, "O_luar"); plotCircle(c_luar, "Lingkaran Luar");
+\end{eulerprompt}
+\begin{euleroutput}
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>b1=angleBisector(A, C, B);
+>b2=angleBisector(C, A, B);
+>O_dalam=lineIntersection(b1, b2)
+>r_dalam=distance(O_dalam, projectToLine(O_dalam, lineThrough(A,B)))
+>c_dalam=circleWithCenter(O_dalam, r_dalam);
+>plotPoint(O_dalam, "O_dalam"); plotCircle(c_dalam, "Lingkaran Dalam"):
+\end{eulerprompt}
+\begin{euleroutput}
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>//contohsetPlot
+>//Menghitung dan menggambar lingkaran luar serta lingkaran dalam untuk segitiga siku-siku dengan titik sudut $P(0,0)$, $Q(6,0)$, dan $R(0,8)$:Cuplikan kode
+>setPlotRange(-3, 9, -2, 10); aspect(1);
+>P=[0,0]; Q=[6,0]; R=[0,8];
+>plotSegment(P,Q); plotSegment(Q,R); plotSegment(R,P);
+>luarPQR=circleThrough(P, Q, R);
+>pusatLuar=getCircleCenter(luarPQR)
+\end{eulerprompt}
+\begin{euleroutput}
+  [3,  4]
+\end{euleroutput}
+\begin{eulerprompt}
+>Rbesar=getCircleRadius(luarPQR)
+\end{eulerprompt}
+\begin{euleroutput}
+  5
+\end{euleroutput}
+\begin{eulerprompt}
+>plotPoint(pusatLuar, "O"); plotCircle(luarPQR, "L. Luar");
+>bagi1=angleBisector(Q, P, R);
+>bagi2=angleBisector(P, Q, R);
+>pusatDalam=lineIntersection(bagi1, bagi2)
+\end{eulerprompt}
+\begin{euleroutput}
+  [2,  2]
+\end{euleroutput}
+\begin{eulerprompt}
+>rkecil=distance(pusatDalam, projectToLine(pusatDalam, lineThrough(P,Q)))
+\end{eulerprompt}
+\begin{euleroutput}
+  2
+\end{euleroutput}
+\begin{eulerprompt}
+>dalamPQR=circleWithCenter(pusatDalam, rkecil);
+>plotPoint(pusatDalam, "I"); plotCircle(dalamPQR, "L. Dalam"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom11-12Ifnidha25030630053-008.png}
+\eulersubheading{9. Menentukan Persamaan dan Menggambar Parabola dari Titik Fokus}
+\begin{eulercomment}
+dan Garis Arah\\
+Parabola adalah tempat kedudukan titik-titik pada bidang yang memiliki
+jarak sama terhadap titik fokus \textdollar{}F\textdollar{} dan garis arah (direktriks).
+Persamaan jarak ke garis dihitung menggunakan bentuk normal Hesse
+getHesseForm().
+\end{eulercomment}
+\begin{eulerprompt}
+>F&=[1, 2];
+>dline &= lineThrough([-1, -1], [3, -1]);
+>persparabola &= getHesseForm(dline, x, y, F)^2 - distance([x,y], F)^2 ;
+>$expand(persparabola)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+6\,y-x^2+2\,x-4
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>setPlotRange(-4, 6, -3, 7); aspect(1);
+>plotPoint(F(), "Fokus");
+>plotLine(dline(), "Direktriks");
+>plot2d(persparabola, level=0, add=1, contourcolor=4):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom11-12Ifnidha25030630053-010.png}
+\begin{eulerprompt}
+>//Contoh
+>// Menentukan persamaan dan menggambar parabola yang memiliki titik fokus di $F(3, 1)$ dan garis arah (direktriks) vertikal $x = -1$:
+>Fbaru&=[3, 1];
+>dirbaru &= lineThrough([-1, 0], [-1, 4]);
+>parabola2 &= getHesseForm(dirbaru, x, y, Fbaru)^2 - distance([x,y], Fbaru)^2 ;
+>$expand(parabola2)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+-y^2+2\,y+8\,x-9
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>setPlotRange(-3, 8, -5, 7); aspect(1);
+>plotPoint(Fbaru(), "F(3,1)");
+>plotLine(dirbaru(), "x = -1");
+>plot2d(parabola2, level=0, add=1, contourcolor=2):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom11-12Ifnidha25030630053-012.png}
+\eulersubheading{10. Menentukan Persamaan dan Menggambar Ellips dari Kedua Titik}
+\begin{eulercomment}
+Fokusnya\\
+Ellips adalah tempat kedudukan titik-titik yang jumlah jaraknya
+terhadap kedua titik fokus (F1 dan F2) selalu bernilai konstan.
+\end{eulercomment}
+\begin{eulerprompt}
+>F1&=[-2, 0]; F2&=[2, 0];
+>konstanta &= 6;
+>eqellipsbaru &= distance([x,y], F1) + distance([x,y], F2) - konstanta;
+>$eqellipsbaru
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\sqrt{y^2+\left(2-x\right)^2}+\sqrt{y^2+\left(-x-2\right)^2}-6
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>setPlotRange(-5, 5, -4, 4); aspect(1);
+>plotPoint(F1(), "F1"); plotPoint(F2(), "F2");
+>plot2d(eqellipsbaru, level=0, add=1, contourcolor=3):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom11-12Ifnidha25030630053-014.png}
+\eulersubheading{11. Melakukan Berbagai Perhitungan Geometris}
+\begin{eulercomment}
+Euler menyediakan fungsi bawaan untuk menghitung panjang ruas garis
+(jarak dua titik), besar sudut, serta keliling dan luas bangun datar
+seperti segitiga dan lingkaran.
+\end{eulercomment}
+\begin{eulerprompt}
+>A=[0,0]; B=[4,0]; C=[0,3];
+>panjangAB = distance(A, B)
+\end{eulerprompt}
+\begin{euleroutput}
+  4
+\end{euleroutput}
+\begin{eulerprompt}
+>kelilingsegitiga = distance(A,B) + distance(B,C) + distance(C,A)
+\end{eulerprompt}
+\begin{euleroutput}
+  12
+\end{euleroutput}
+\begin{eulerprompt}
+>luassegitiga = abs(areaTriangle(A, B, C)))
+\end{eulerprompt}
+\begin{euleroutput}
+  6
+\end{euleroutput}
+\begin{eulerprompt}
+>sudutACB = computeAngle(A, C, B); degprint(sudutACB)
+\end{eulerprompt}
+\begin{euleroutput}
+  53°7'48.37''
+\end{euleroutput}
+\begin{eulerprompt}
+>r = 7;
+>luaslingkaran = pi * r^2
+\end{eulerprompt}
+\begin{euleroutput}
+  153.938040026
+\end{euleroutput}
+\begin{eulerprompt}
+>kelilinglingkaran = 2 * pi * r
+\end{eulerprompt}
+\begin{euleroutput}
+  43.9822971503
+\end{euleroutput}
+\begin{eulerprompt}
+>//Contoh
+>//Menghitung panjang sisi, keliling, luas, dan besar sudut  $\(\backslash\)angle QPR$ pada segitiga $P(1,1)$, $Q(7,1)$, $R(4,5)$, serta menghitung luas dan keliling lingkaran yang melalui ketiga titik tersebut:
+>P=[1,1]; Q=[7,1]; R=[4,5];
+>sisiPQ = distance(P, Q)
+\end{eulerprompt}
+\begin{euleroutput}
+  6
+\end{euleroutput}
+\begin{eulerprompt}
+>kelilingPQR = distance(P,Q) + distance(Q,R) + distance(R,P)
+\end{eulerprompt}
+\begin{euleroutput}
+  16
+\end{euleroutput}
+\begin{eulerprompt}
+>luasPQR = abs(areaTriangle(P, Q, R))
+\end{eulerprompt}
+\begin{euleroutput}
+  12
+\end{euleroutput}
+\begin{eulerprompt}
+>sudutP = computeAngle(Q, P, R); degprint(sudutP)
+\end{eulerprompt}
+\begin{euleroutput}
+  53°7'48.37''
+\end{euleroutput}
+\begin{eulerprompt}
+>cPQR = circleThrough(P, Q, R);
+>rPQR = getCircleRadius(cPQR);
+>luaslingPQR = pi * rPQR^2
+\end{eulerprompt}
+\begin{euleroutput}
+  30.6796157577
+\end{euleroutput}
+\begin{eulerprompt}
+>kelilinglingPQR = 2 * pi * rPQR
+\end{eulerprompt}
+\begin{euleroutput}
+  19.6349540849
+\end{euleroutput}
+\end{eulernotebook}
+\end{document}
